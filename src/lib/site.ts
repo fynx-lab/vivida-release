@@ -31,10 +31,27 @@ export const documents: Record<Locale, typeof docsEn> = {
 };
 export type PageKind = 'home' | 'guide' | 'privacy';
 
+// Mirror metadata is injected only after both public installers have been verified.
+// Leave all three unset to keep the existing GitHub-only manifest.
+const releaseVersion = '0.0.3';
+const mirrorUrl = import.meta.env.VIVIDA_MIRROR_URL ?? '';
+const installerHash = import.meta.env.VIVIDA_INSTALLER_SHA256 ?? '';
+const installerSize = import.meta.env.VIVIDA_INSTALLER_SIZE ?? '';
+if ([mirrorUrl, installerHash, installerSize].some(Boolean) &&
+    (![mirrorUrl, installerHash, installerSize].every(Boolean) ||
+      mirrorUrl !== `https://download.fynxlab.com/vivida/vivida-${releaseVersion}-windows-x64-setup.exe` ||
+      !/^[a-f0-9]{64}$/.test(installerHash) ||
+      !/^[1-9][0-9]*$/.test(installerSize) ||
+      !Number.isSafeInteger(Number(installerSize)))) {
+  throw new Error('Invalid or incomplete Vivida installer mirror metadata');
+}
 export const release = {
-  version: '0.0.3',
+  version: releaseVersion,
   notes: releaseNotes,
   download: 'https://github.com/fynx-lab/vivida-release/releases/download/v0.0.3/vivida-0.0.3-windows-x64-setup.exe',
+  mirror: mirrorUrl,
+  sha256: installerHash,
+  sizeBytes: installerSize ? Number(installerSize) : 0,
   latest: 'https://github.com/fynx-lab/vivida-release/releases/latest',
   issues: 'https://github.com/fynx-lab/vivida-release/issues',
 };

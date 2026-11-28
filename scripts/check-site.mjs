@@ -70,6 +70,15 @@ assert(/^v\d+\.\d+\.\d+$/.test(manifest.tag_name), 'update manifest: stable vers
 assert(typeof manifest.body === 'string', 'update manifest: release notes');
 assert(manifest.download_url === release, 'update manifest: same installer as home page');
 assert(manifest.download_url.includes(`/releases/download/${manifest.tag_name}/`), 'update manifest: download tag must match version');
+const mirror = process.env.VIVIDA_MIRROR_URL ?? '';
+if (mirror) {
+  assert(manifest.github_download_url === release, 'update manifest: GitHub source');
+  assert(manifest.mirror_download_url === mirror, 'update manifest: mirror source');
+  assert(manifest.sha256 === process.env.VIVIDA_INSTALLER_SHA256, 'update manifest: installer hash');
+  assert(manifest.size_bytes === Number(process.env.VIVIDA_INSTALLER_SIZE), 'update manifest: installer size');
+} else {
+  assert(!('mirror_download_url' in manifest), 'update manifest: unexpected mirror');
+}
 assert(readFileSync(out('CNAME'), 'utf8').trim() === 'vivida.fynxlab.com', 'CNAME must preserve custom Pages domain');
 const sitemapIndex = readFileSync(out('sitemap-index.xml'), 'utf8');
 assert(sitemapIndex.includes(origin + 'sitemap-0.xml'), 'sitemap index URL');
