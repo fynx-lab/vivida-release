@@ -39,7 +39,7 @@ const installerHash = import.meta.env.VIVIDA_INSTALLER_SHA256 ?? '';
 const installerSize = import.meta.env.VIVIDA_INSTALLER_SIZE ?? '';
 if ([mirrorUrl, installerHash, installerSize].some(Boolean) &&
     (![mirrorUrl, installerHash, installerSize].every(Boolean) ||
-      mirrorUrl !== `https://download.fynxlab.com/vivida/vivida-${releaseVersion}-windows-x64-setup.exe` ||
+      mirrorUrl !== `https://download.fynxlab.com/fynx-lab/vivida-release/v${releaseVersion}/vivida-${releaseVersion}-windows-x64-setup.exe` ||
       !/^[a-f0-9]{64}$/.test(installerHash) ||
       !/^[1-9][0-9]*$/.test(installerSize) ||
       !Number.isSafeInteger(Number(installerSize)))) {

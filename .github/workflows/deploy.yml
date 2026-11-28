@@ -23,6 +23,11 @@ jobs:
         with:
           node-version: '24.18.0'
           package-manager: npm
+        env:
+          # Public, verified v0.0.3 release metadata; update together for the next release.
+          VIVIDA_MIRROR_URL: https://download.fynxlab.com/fynx-lab/vivida-release/v0.0.3/vivida-0.0.3-windows-x64-setup.exe
+          VIVIDA_INSTALLER_SHA256: c5b3f057ba738499e0ee98eb5cdb33add1608482420810a63946bff5c05e8880
+          VIVIDA_INSTALLER_SIZE: '14671469'
 
   deploy:
     needs: build

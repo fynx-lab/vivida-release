@@ -72,6 +72,7 @@ assert(manifest.download_url === release, 'update manifest: same installer as ho
 assert(manifest.download_url.includes(`/releases/download/${manifest.tag_name}/`), 'update manifest: download tag must match version');
 const mirror = process.env.VIVIDA_MIRROR_URL ?? '';
 if (mirror) {
+  assert(mirror === 'https://download.fynxlab.com/fynx-lab/vivida-release/v0.0.3/vivida-0.0.3-windows-x64-setup.exe', 'update manifest: four-segment release mirror');
   assert(manifest.github_download_url === release, 'update manifest: GitHub source');
   assert(manifest.mirror_download_url === mirror, 'update manifest: mirror source');
   assert(manifest.sha256 === process.env.VIVIDA_INSTALLER_SHA256, 'update manifest: installer hash');
