@@ -8,6 +8,7 @@
   "hero_title": "Your photos, without the wait.",
   "hero_description": "See your folders right away. Let the thumbnails catch up.",
   "download": "Download for Windows",
+  "download_mirror": "Download from mirror (if GitHub is slow)",
   "download_details": "Windows 64-bit · Version {version} · Installs for your account",
   "screen_alt": "Vivida showing a folder of images in a dark thumbnail grid with a folders sidebar",
   "screen_full": "Enlarge the Vivida screenshot",

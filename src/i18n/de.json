@@ -8,6 +8,7 @@
   "hero_title": "Deine Bilder. Ohne Warten.",
   "hero_description": "Ordner sofort sehen. Die Vorschaubilder folgen danach.",
   "download": "Für Windows herunterladen",
+  "download_mirror": "GitHub langsam? Über den Mirror herunterladen",
   "download_details": "Windows 64-Bit · Version {version} · Installation für dein Benutzerkonto",
   "screen_alt": "Vivida im dunklen Design: Ordnerleiste links und Bildraster mit Vorschaubildern rechts",
   "screen_full": "Vivida-Screenshot vergrößern",

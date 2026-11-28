@@ -34,6 +34,14 @@ for (const locale of locales) for (const page of pages) {
     assert(html.includes(`href="${release}"`), `${id}: installer link`);
     assert(html.split(`href="${release}"`).length === 2, `${id}: must have one download CTA`);
     const text = JSON.parse(readFileSync(new URL(`../src/i18n/${locale}.json`, import.meta.url), 'utf8'));
+    const mirrorUrl = process.env.VIVIDA_MIRROR_URL ?? '';
+    if (mirrorUrl) {
+      const statusUrl = `https://download.fynxlab.com/api/mirror/status${new URL(mirrorUrl).pathname}`;
+      assert(html.includes(`href="${mirrorUrl}" data-mirror-status="${statusUrl}" hidden`), `${id}: mirror must be hidden until permitted`);
+      assert(html.includes(text.download_mirror), `${id}: localized mirror label`);
+    } else {
+      assert(!html.includes('data-mirror-status='), `${id}: no mirror CTA without verified metadata`);
+    }
     assert(html.includes('src="/hero.png"'), `${id}: first screenshot path`);
     assert(html.includes('/hero-2.png'), `${id}: second screenshot path`);
     assert(html.includes('src="/map.png"'), `${id}: map screenshot`);

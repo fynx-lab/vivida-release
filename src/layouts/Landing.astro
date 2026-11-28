@@ -25,6 +25,7 @@ const features = [
             <span>{t.download}</span>
             <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg>
           </a>
+          {release.mirror && <a class="mirror-download" href={release.mirror} data-mirror-status={`https://download.fynxlab.com/api/mirror/status${new URL(release.mirror).pathname}`} hidden>{t.download_mirror}</a>}
           <p class="download-details">{t.download_details.replace('{version}', release.version)}</p>
         </div>
       </div>
@@ -60,3 +61,6 @@ const features = [
     </section>
   </main>
 </SiteFrame>
+<script>
+  import '../scripts/mirror-availability';
+</script>

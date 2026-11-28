@@ -8,6 +8,7 @@
   "hero_title": "Vos images, sans attendre.",
   "hero_description": "Vos dossiers s'affichent tout de suite. Les miniatures suivent.",
   "download": "Télécharger pour Windows",
+  "download_mirror": "GitHub est lent ? Télécharger via le miroir",
   "download_details": "Windows 64 bits · Version {version} · Installation pour votre compte",
   "screen_alt": "Vivida en mode sombre : barre latérale des dossiers à gauche et grille de miniatures à droite",
   "screen_full": "Agrandir la capture d'écran de Vivida",

@@ -51,6 +51,10 @@ html:lang(zh-CN) h1, html:lang(zh-TW) h1 { font-size: clamp(2.2rem, 3.75vw, 3.4r
 .download { display: inline-flex; align-items: center; justify-content: center; gap: 22px; min-height: 57px; padding: 0 23px; background: var(--cta); color: #faf8ff; border: 1px solid var(--cta); border-radius: 5px; font-size: .98rem; font-weight: 750; transition: background-color .18s ease, transform .18s ease; }
 .download:hover { background: #6a36ed; transform: translateY(-2px); }
 .download:active { transform: translateY(0); }
+.mirror-download[hidden] { display: none !important; }
+.mirror-download { display: inline-flex; align-items: center; margin: 12px 0 0 16px; min-height: 44px; color: #dfcfff; font-size: .91rem; text-decoration: underline; text-underline-offset: 4px; }
+.mirror-download:hover { color: #fff; }
+.mirror-download:focus-visible { outline: 2px solid #dfcfff; outline-offset: 4px; }
 .download-details { margin: 14px 0 0; color: var(--muted); font-size: .79rem; line-height: 1.6; }
 .hero-art { position: relative; min-width: 0; isolation: isolate; animation: rise-in .85s .1s both cubic-bezier(.18,.75,.3,1); }
 .screen-glow { position: absolute; z-index: -1; inset: 12% -12%; background: radial-gradient(ellipse, #7747ff2b, transparent 68%); filter: blur(40px); pointer-events: none; }
@@ -142,6 +146,7 @@ html:lang(de) .document-hero h1 { font-size: clamp(1.8rem, 3.8vw, 3.5rem); }
   .hero-description { font-size: 1.16rem; }
   .hero-action { margin-top: 30px; }
   .download { min-height: 55px; }
+  .mirror-download { margin-left: 0; display: flex; width: fit-content; }
   .features { padding-block: 48px 58px; }
   .section-intro h2 { margin-bottom: 27px; }
   .footer-top { align-items: flex-start; }

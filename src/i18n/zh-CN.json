@@ -8,6 +8,7 @@
   "hero_title": "看图，无须久等。",
   "hero_description": "目录秒开，图像即刻就位。",
   "download": "下载 Windows 版",
+  "download_mirror": "GitHub 下载较慢？使用镜像",
   "download_details": "Windows 64 位 · 版本 {version} · 仅为当前用户安装",
   "screen_alt": "Vivida 深色界面：左侧文件夹栏，右侧显示文件夹中的图片缩略图网格",
   "screen_full": "放大查看 Vivida 截图",
