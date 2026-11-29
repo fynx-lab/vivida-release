@@ -28,6 +28,8 @@ for (const locale of locales) for (const page of pages) {
   assert(html.includes(`hreflang="x-default" href="${expected('en', page)}"`), `${id}: default alternate`);
   assert(html.includes(`href="${local(locale, 'guide')}"`), `${id}: guide link`);
   assert(html.includes(`href="${local(locale, 'privacy')}"`), `${id}: policy link`);
+  const feedback = JSON.parse(readFileSync(new URL(`../src/i18n/${locale}.json`, import.meta.url), 'utf8')).footer_issues;
+  assert(html.includes(`class="nav-link feedback-link" href="https://github.com/fynx-lab/vivida-release/issues">${feedback}</a>`), `${id}: localized feedback link in top navigation`);
   assert(html.includes('https://github.com/fynx-lab/vivida-release/issues'), `${id}: issue link`);
   assert(html.includes('https://github.com/fynx-lab/vivida-release/releases/latest'), `${id}: release link`);
   if (page === 'home') {
