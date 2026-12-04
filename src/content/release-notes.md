@@ -1,15 +1,14 @@
-## Vivida 0.0.5
+## Vivida 0.0.6
 
-Download **vivida-0.0.5-windows-x64-setup.exe** to install or upgrade the Windows x64 app. Existing preferences are retained.
+Download **vivida-0.0.6-windows-x64-setup.exe** to install or upgrade the Windows x64 app. Existing preferences are retained.
 
 ### What's new
 
-- Select more than one picture, then copy, cut, paste, or delete them. Click to select, Ctrl-click to add, and Shift-click for a range. Double-click still opens the picture. Ctrl+C, Ctrl+X, and Ctrl+V exchange picture files with File Explorer. Files with the same name are skipped, not overwritten, and a failed move leaves the original in place. Deleting the selection sends those pictures to the Recycle Bin after confirmation. The grid and preview menus can also copy the original file or the current pixels.
-- Very large photos, including wide LZW TIFF files, decode the area on screen instead of the whole image. The picture stays movable while a sharper region loads, and a spinner shows until that region is ready.
-- Large-photo preview follows the color profile stored in the file, then the current monitor. Grid thumbnails stay on the faster path. GIF frames are not color-converted one by one.
-- Go back and forward through folders you have opened. The previous scroll position is restored, and folders that are no longer available are skipped. Use the toolbar buttons, Alt+Left and Alt+Right, or the mouse side buttons.
-- Filter the current folder by file name. Open the box from the toolbar or with Ctrl+F. The grid narrows as you type, without scanning the folder again. Preview still walks the full folder.
-- Change keyboard and mouse shortcuts in Settings. Each command has three fixed slots. Restoring every shortcut asks for confirmation; resetting one command does not.
+- **Smoother navigation in very large images.** Vivida keeps sharp image tiles in a bounded cache and moves them with the picture as you pan. Nearby missing tiles load together in the background, with a loading indicator for areas that are still being decoded.
+- **More animated images.** Play animated WebP, PNG (APNG), and AVIF files alongside GIFs. Pause and resume, drag the timeline to a frame, and loop back to the first frame when playback reaches the end.
+- **Bundled RAW and Lottie codecs.** Codec DLLs installed beside Vivida add previews for common camera RAW extensions, including DNG, ARW, NEF, and RAF, and animations in `.lot` and `.lottie` files. RAW grid thumbnails use embedded camera previews when available; larger previews load in the background. Support for individual cameras and RAW compression modes varies. The codecs remain separate DLLs and can be removed from `plugins/` if you do not need them.
+- **Clearer file copy feedback.** The copy and paste banner now appears below the toolbar and can be dismissed with an ×. It stays hidden until a new copy or file transfer message arrives.
+- **File associations follow installed codecs.** Settings lists formats advertised by loaded plugins. Previously registered formats remain visible when a plugin is removed so you can unregister them. Windows file associations change only when you choose Register.
 
 The installer is not code-signed, so Windows SmartScreen may show a warning. File associations are not changed automatically. Map tile requests reveal the visible map area to the tile service; photos remain on your device.
 
