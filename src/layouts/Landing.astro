@@ -6,7 +6,7 @@ import { messages, release, type Locale } from '../lib/site';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = messages[locale];
-const formats = ['JPEG', 'PNG', 'WebP', 'TIFF', 'GIF', 'AVIF', 'HEIC / HEIF', 'BMP', 'TGA'];
+const formats = ['JPEG', 'PNG', 'WebP', 'TIFF', 'GIF', 'AVIF', 'HEIC / HEIF', 'BMP', 'TGA', 'ICO', 'PSD', 'SVG', 'RAW', 'Lottie'];
 const features = [
   [t.feature_1_title, t.feature_1_body],
   [t.feature_2_title, t.feature_2_body],
@@ -47,6 +47,26 @@ const features = [
         </li>)}
       </ol>
     </section>
+    <section class="viewer-stories wrap" aria-labelledby="viewer-stories-title">
+      <div class="section-intro">
+        <p class="eyebrow">{t.viewer_stories_eyebrow}</p>
+        <h2 id="viewer-stories-title">{t.viewer_stories_title}</h2>
+      </div>
+      <div class="viewer-story viewer-story-large">
+        <div class="viewer-story-copy">
+          <h3>{t.viewer_large_title}</h3>
+          <p>{t.viewer_large_body}</p>
+        </div>
+        <img src="/huge.png" width="1562" height="1004" loading="lazy" decoding="async" alt={t.viewer_large_alt} />
+      </div>
+      <div class="viewer-story viewer-story-animate">
+        <div class="viewer-story-copy">
+          <h3>{t.viewer_animate_title}</h3>
+          <p>{t.viewer_animate_body}</p>
+        </div>
+        <img src="/animate.png" width="1110" height="1010" loading="lazy" decoding="async" alt={t.viewer_animate_alt} />
+      </div>
+    </section>
     <section class="map-view wrap" aria-labelledby="map-title">
       <div class="map-copy">
         <p class="eyebrow">{t.map_eyebrow}</p>
@@ -56,7 +76,7 @@ const features = [
       <img class="map-shot" src="/map.png" width="1200" height="830" alt={t.map_alt} />
     </section>
     <section class="formats wrap" aria-labelledby="formats-title">
-      <div class="format-copy"><h2 id="formats-title">{t.formats_title}</h2><p>{t.formats_description}</p></div>
+      <div class="format-copy"><h2 id="formats-title">{t.formats_title}</h2><p>{t.formats_description}</p><p class="format-note">{t.formats_raw_note}</p></div>
       <ul class="format-list">{formats.map((format) => <li>{format}</li>)}</ul>
     </section>
   </main>

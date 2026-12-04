@@ -46,6 +46,9 @@ for (const locale of locales) for (const page of pages) {
     }
     assert(html.includes('src="/hero.png"'), `${id}: first screenshot path`);
     assert(html.includes('/hero-2.png'), `${id}: second screenshot path`);
+    assert(html.includes('src="/huge.png"') && html.includes('src="/animate.png"'), `${id}: 0.0.6 viewer screenshots`);
+    assert(html.includes(text.viewer_stories_title) && html.includes(text.viewer_large_alt) &&
+      html.includes(text.viewer_animate_alt), `${id}: localized viewer section`);
     assert(html.includes('src="/map.png"'), `${id}: map screenshot`);
     assert(html.includes('data-screenshots') && html.includes('<dialog'), `${id}: slideshow and lightbox`);
     assert(/<dialog[^>]*><button class="lightbox-close"/.test(html), `${id}: close button must not be inside image layout`);
@@ -69,12 +72,12 @@ for (const locale of locales) for (const page of pages) {
       assert(html.includes('vivida.fynxlab.com') && html.includes('state.txt') && !html.includes('api.github.com'), `${id}: privacy facts`);
     }
   }
-  for (const match of html.matchAll(/(?:src|href)="(\/(?:_astro\/[^"?#]+|hero(?:-2)?\.png|map\.png|icon\.png|favicon\.ico))"/g)) {
+  for (const match of html.matchAll(/(?:src|href)="(\/(?:_astro\/[^"?#]+|hero(?:-2)?\.png|huge\.png|animate\.png|map\.png|icon\.png|favicon\.ico))"/g)) {
     const file = match[1].slice(1);
     assert(existsSync(out(file)), `${id}: missing asset ${file}`);
   }
 }
-for (const file of ['CNAME', 'hero.png', 'hero-2.png', 'map.png', 'icon.png', 'favicon.ico', 'sitemap-index.xml', 'sitemap-0.xml', 'update.json']) assert(existsSync(out(file)), `missing ${file}`);
+for (const file of ['CNAME', 'hero.png', 'hero-2.png', 'huge.png', 'animate.png', 'map.png', 'icon.png', 'favicon.ico', 'sitemap-index.xml', 'sitemap-0.xml', 'update.json']) assert(existsSync(out(file)), `missing ${file}`);
 const manifest = JSON.parse(readFileSync(out('update.json'), 'utf8'));
 assert(/^v\d+\.\d+\.\d+$/.test(manifest.tag_name), 'update manifest: stable version tag');
 assert(typeof manifest.body === 'string', 'update manifest: release notes');
