@@ -1,19 +1,35 @@
 # Vivida
 
-Public landing page, Windows installer downloads, and issue tracker for Vivida. The source repository is private.
+**Vivida 是一款 Windows 本地图片浏览器。** 不用登录，也不用把图片导入图库。打开文件夹就能浏览缩略图、放大看细节、播放动图，也能按拍摄地点找照片，或顺手裁剪和调整图片尺寸。
 
-Download the current per-user Windows x64 installer from [Releases](https://github.com/fynx-lab/vivida-release/releases/latest). Installation does not require administrator privileges.
+**[下载 Windows 版](https://github.com/fynx-lab/vivida-release/releases/latest)** · [中文官网](https://vivida.fynxlab.com/zh-CN/) · [使用说明](https://vivida.fynxlab.com/zh-CN/guide/) · [问题反馈](https://github.com/fynx-lab/vivida-release/issues)
 
-## Website
+![Vivida 的深色界面：左侧是文件夹和收藏夹，右侧是图片缩略图网格](public/hero.png)
 
-The landing page, user guide, and privacy/terms draft are an Astro static site available in eight languages. The custom GitHub Pages domain serves English at `https://vivida.fynxlab.com/`, with translations at `/<locale>/` (and localized `/guide/` and `/privacy/` pages). The old `fynx-lab.github.io/vivida-release/` URLs redirect to the custom domain; they do not supply a second independent site. To work locally with Node.js 24:
+## 主要功能
 
-```sh
-npm ci
-npm run build
-npm run preview
-```
+- **按文件夹浏览**：缩略图在后台按需加载。可以调整网格大小，按名称、修改时间或文件大小排序，也可以收藏常用文件夹。
+- **放大看细节**：支持滚轮缩放、拖拽平移，双击可在适应窗口和实际像素之间切换。放大超大图片时，会优先加载当前可见区域。
+- **逐帧看动图**：GIF、动画 WebP、APNG 和动画 AVIF 均可暂停，并通过进度条定位到指定帧。
+- **简单编辑**：在预览工具栏点击「在编辑器中打开」，即可裁剪、旋转、翻转或调整尺寸。想保留原图时，可另存为 PNG、JPEG、WebP、TIFF 或 AVIF。
+- **按地点找照片**：地图会标出当前文件夹中带 GPS 信息的照片，并聚合相近的拍摄地点。没有位置信息的照片仍可在网格中查看。
 
-`npm run build` validates both locale catalogs and all 24 generated pages, their links, metadata, and sitemap. The GitHub Actions workflow in `.github/workflows/deploy.yml` publishes `dist` to GitHub Pages. Keep Pages configured to use **GitHub Actions** and the `vivida.fynxlab.com` custom domain, not the branch-root legacy build. `public/CNAME` travels with the built site; keep Astro `site` set to the custom HTTPS origin without a `/vivida-release` base. Do not commit `dist` or `node_modules`.
+![Vivida 的照片地图：相近的拍摄地点合并为标记，地图上可以预览照片](public/map.png)
 
-For a new installer release, first publish and verify the stable GitHub Release and its installer asset. Then update `release.version` and `release.download` in `src/lib/site.ts`, keep `src/content/release-notes.md` identical to the Release body, and update the expected download URL in `scripts/check-site.mjs`. Run `npm run build` to validate the generated `/update.json` manifest against the homepage installer URL; after deployment, check the live manifest and test the new app's update check. Do not advertise an unpublished or draft version. The full Windows release checklist is in the app repository at `docs/releasing.md`. The optional dual-source update manifest is enabled at build time only when all three environment variables are supplied: `VIVIDA_MIRROR_URL` (`https://download.fynxlab.com/fynx-lab/vivida-release/vX.Y.Z/vivida-X.Y.Z-windows-x64-setup.exe`), `VIVIDA_INSTALLER_SHA256` (lowercase hex), and `VIVIDA_INSTALLER_SIZE` (decimal bytes). Without all three the build fails, unless all three are unset (GitHub-only manifest). The Pages workflow supplies the verified v0.0.3 URL, SHA-256, and size as public build metadata; update all three together for each new release. Local builds without these variables still produce a GitHub-only manifest. New client builds should verify `VIVIDA_UPDATE_MIRROR_HOST=download.fynxlab.com` in the CMake cache (the source default; existing build caches can retain an older empty value). An unset hostname leaves app downloads disabled. The public path has four components: GitHub owner, repository, exact release tag, and asset filename. The former `/vivida/...` path is unsupported. Verify both endpoints against the release hash before changing the build metadata. The mirror server is a lazy cache of public GitHub Releases; it is not a CI upload destination. Older 0.0.2 clients still use the GitHub API and must be upgraded manually. Privacy/terms text is a general draft and requires legal review before being relied on as a legal document. The application and release assets live outside this website project.
+## 支持的格式
+
+可直接打开 JPEG、PNG、WebP、TIFF、GIF、AVIF、HEIC/HEIF、BMP、TGA、ICO、SVG 等图片，也可预览常见相机 RAW（如 DNG、ARW、NEF、RAF）和播放 Lottie（`.lot`、`.lottie`）。RAW 的兼容性取决于相机型号和压缩方式；PSD 仅支持预览经典 RGB 合成图，不支持编辑图层。
+
+## 下载与安装
+
+1. 前往 [最新版本](https://github.com/fynx-lab/vivida-release/releases/latest)，在 **Assets** 中下载 `vivida-…-windows-x64-setup.exe`。
+2. 运行安装程序。Vivida 安装在当前用户账户下，不需要管理员权限，升级时会保留已有设置。安装包尚未签名，Windows SmartScreen 可能提示警告。
+3. 启动 Vivida，从左侧「位置」或「此电脑」选择文件夹，点击缩略图开始看图。安装程序不会更改默认看图软件。
+
+## 隐私与反馈
+
+图片在本机打开和解码，不会上传照片或文件名。使用照片地图时，应用会向地图服务请求可见区域的地图瓦片；检查更新时会连接 Vivida 官网。详见[隐私说明](https://vivida.fynxlab.com/zh-CN/privacy/)。
+
+本仓库提供官网源码、安装包下载和问题反馈，应用源码不在此仓库。欢迎在 [GitHub Issues](https://github.com/fynx-lab/vivida-release/issues) 提交问题和建议。报告问题时，附上 Vivida 版本、Windows 版本和复现步骤会更有帮助；请勿公开私人照片或敏感文件路径。
+
+网站开发和发布流程见[网站维护文档](docs/website-maintenance.md)。
