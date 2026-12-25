@@ -39,14 +39,7 @@ for (const locale of locales) for (const page of pages) {
     const text = JSON.parse(readFileSync(new URL(`../src/i18n/${locale}.json`, import.meta.url), 'utf8'));
     const giteeLink = `class="gitee-download" href="${gitee}">${text.download_gitee}</a>`;
     assert(html.includes(giteeLink) === (locale === 'zh-CN'), `${id}: Gitee download is Simplified Chinese only`);
-    const mirrorUrl = process.env.VIVIDA_MIRROR_URL ?? '';
-    if (mirrorUrl) {
-      const statusUrl = `https://download.fynxlab.com/api/mirror/status${new URL(mirrorUrl).pathname}`;
-      assert(html.includes(`href="${mirrorUrl}" data-mirror-status="${statusUrl}" hidden`), `${id}: mirror must be hidden until permitted`);
-      assert(html.includes(text.download_mirror), `${id}: localized mirror label`);
-    } else {
-      assert(!html.includes('data-mirror-status='), `${id}: no mirror CTA without verified metadata`);
-    }
+    assert(!html.includes('class="mirror-download"') && !html.includes('data-mirror-status='), `${id}: no public mirror download link`);
     assert(html.includes('src="/hero.png"'), `${id}: first screenshot path`);
     assert(html.includes('/hero-2.png'), `${id}: second screenshot path`);
     assert(html.includes('src="/huge.png"') && html.includes('src="/animate.png"'), `${id}: 0.0.6 viewer screenshots`);
