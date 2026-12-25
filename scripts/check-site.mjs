@@ -5,6 +5,7 @@ const locales = ['en', 'zh-CN', 'zh-TW', 'ja', 'ko', 'fr', 'de', 'es'];
 const pages = ['home', 'guide', 'privacy'];
 const origin = 'https://vivida.fynxlab.com/';
 const release = 'https://github.com/fynx-lab/vivida-release/releases/download/v0.0.7/vivida-0.0.7-windows-x64-setup.exe';
+const gitee = 'https://gitee.com/z4none/vivida-release/releases/download/v0.0.7/vivida-0.0.7-windows-x64-setup.exe';
 const route = (locale, page) => `${locale === 'en' ? '' : `${locale}/`}${page === 'home' ? '' : `${page}/`}`;
 const expected = (locale, page) => origin + route(locale, page);
 const local = (locale, page) => '/' + route(locale, page);
@@ -36,6 +37,8 @@ for (const locale of locales) for (const page of pages) {
     assert(html.includes(`href="${release}"`), `${id}: installer link`);
     assert(html.split(`href="${release}"`).length === 2, `${id}: must have one download CTA`);
     const text = JSON.parse(readFileSync(new URL(`../src/i18n/${locale}.json`, import.meta.url), 'utf8'));
+    const giteeLink = `class="gitee-download" href="${gitee}">${text.download_gitee}</a>`;
+    assert(html.includes(giteeLink) === (locale === 'zh-CN'), `${id}: Gitee download is Simplified Chinese only`);
     const mirrorUrl = process.env.VIVIDA_MIRROR_URL ?? '';
     if (mirrorUrl) {
       const statusUrl = `https://download.fynxlab.com/api/mirror/status${new URL(mirrorUrl).pathname}`;
@@ -93,6 +96,7 @@ if (mirror) {
 } else {
   assert(!('mirror_download_url' in manifest), 'update manifest: unexpected mirror');
 }
+assert(!JSON.stringify(manifest).includes('gitee.com'), 'update manifest: Gitee stays on the website');
 assert(readFileSync(out('CNAME'), 'utf8').trim() === 'vivida.fynxlab.com', 'CNAME must preserve custom Pages domain');
 const sitemapIndex = readFileSync(out('sitemap-index.xml'), 'utf8');
 assert(sitemapIndex.includes(origin + 'sitemap-0.xml'), 'sitemap index URL');

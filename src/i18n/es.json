@@ -9,6 +9,7 @@
   "hero_description": "Ve tus carpetas al instante. Las miniaturas llegan después.",
   "download": "Descargar para Windows",
   "download_mirror": "Descargar desde el espejo",
+  "download_gitee": "Descargar desde Gitee (China)",
   "download_details": "Windows de 64 bits · Versión {version} · Instalación para tu cuenta",
   "screen_alt": "Vivida con tema oscuro: barra lateral de carpetas a la izquierda y cuadrícula de miniaturas a la derecha",
   "screen_full": "Ampliar la captura de Vivida",

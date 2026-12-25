@@ -17,7 +17,7 @@ npm run preview
 ## 发布新安装包
 
 1. 先发布并核验稳定版 GitHub Release 及其安装文件，不要在正式发布前展示草稿版本。应用端完整验收和发布步骤见私有应用仓库的 `docs/releasing.md`。
-2. 同步更新 `src/lib/site.ts` 中的 `releaseVersion` 和 `release.download`、`src/content/release-notes.md`（内容与 Release 正文一致），以及 `scripts/check-site.mjs` 中的预期下载 URL。产品 README 通过 `/releases/latest` 指向最新稳定版，不需要随发布修改版本号。
+2. 同步更新 `src/lib/site.ts` 中的 `releaseVersion`、`release.download` 和 `release.gitee`、`src/content/release-notes.md`（内容与 Release 正文一致），以及 `scripts/check-site.mjs` 中的 GitHub 和 Gitee 预期下载 URL。Gitee 仅供网页下载，不写入 `update.json`，也不取代 `download.fynxlab.com` 的应用内更新镜像。产品 README 通过 `/releases/latest` 指向最新稳定版，不需要随发布修改版本号。
 3. 如启用镜像，同时更新 `.github/workflows/deploy.yml` 中的 `VIVIDA_MIRROR_URL`、`VIVIDA_INSTALLER_SHA256` 和 `VIVIDA_INSTALLER_SIZE`。三个值必须同时提供，并与实际发布文件的路径、大小和 SHA-256 一致。构建时三个值全都不提供则生成只含 GitHub 下载地址的清单；仅提供部分值会构建失败。本地无这些变量时的构建结果不等于生产环境的双来源清单。
 4. 运行 `npm run build`，检查生成的 `dist/update.json` 与首页下载地址一致；部署后再核验线上清单，并测试应用内更新检查。新版客户端应检查 CMake 缓存中的 `VIVIDA_UPDATE_MIRROR_HOST=download.fynxlab.com`；旧缓存可能保留空值，导致应用内下载不可用。
 
