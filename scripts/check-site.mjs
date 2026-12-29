@@ -5,8 +5,7 @@ const locales = ['en', 'zh-CN', 'zh-TW', 'ja', 'ko', 'fr', 'de', 'es'];
 const pages = ['home', 'guide', 'privacy'];
 const origin = 'https://vivida.fynxlab.com/';
 const release = 'https://github.com/fynx-lab/vivida-release/releases/download/v0.0.8/vivida-0.0.8-windows-x64-setup.exe';
-// Gitee mirror for 0.0.8 is not published yet; site.gitee is empty so the button stays hidden.
-const gitee = '';
+const gitee = 'https://gitee.com/z4none/vivida-release/releases/download/v0.0.8/vivida-0.0.8-windows-x64-setup.exe';
 const route = (locale, page) => `${locale === 'en' ? '' : `${locale}/`}${page === 'home' ? '' : `${page}/`}`;
 const expected = (locale, page) => origin + route(locale, page);
 const local = (locale, page) => '/' + route(locale, page);

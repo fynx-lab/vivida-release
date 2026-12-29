@@ -49,8 +49,7 @@ export const release = {
   version: releaseVersion,
   notes: releaseNotes,
   download: 'https://github.com/fynx-lab/vivida-release/releases/download/v0.0.8/vivida-0.0.8-windows-x64-setup.exe',
-  // Gitee mirror for 0.0.8 has not been verified/published yet; hide the button until it is available.
-  gitee: '',
+  gitee: 'https://gitee.com/z4none/vivida-release/releases/download/v0.0.8/vivida-0.0.8-windows-x64-setup.exe',
   mirror: mirrorUrl,
   sha256: installerHash,
   sizeBytes: installerSize ? Number(installerSize) : 0,
