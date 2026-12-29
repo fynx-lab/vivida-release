@@ -33,7 +33,7 @@ export type PageKind = 'home' | 'guide' | 'privacy';
 
 // Mirror metadata is injected only after both public installers have been verified.
 // Leave all three unset to keep the existing GitHub-only manifest.
-const releaseVersion = '0.0.7';
+const releaseVersion = '0.0.8';
 const mirrorUrl = import.meta.env.VIVIDA_MIRROR_URL ?? '';
 const installerHash = import.meta.env.VIVIDA_INSTALLER_SHA256 ?? '';
 const installerSize = import.meta.env.VIVIDA_INSTALLER_SIZE ?? '';
@@ -48,8 +48,9 @@ if ([mirrorUrl, installerHash, installerSize].some(Boolean) &&
 export const release = {
   version: releaseVersion,
   notes: releaseNotes,
-  download: 'https://github.com/fynx-lab/vivida-release/releases/download/v0.0.7/vivida-0.0.7-windows-x64-setup.exe',
-  gitee: 'https://gitee.com/z4none/vivida-release/releases/download/v0.0.7/vivida-0.0.7-windows-x64-setup.exe',
+  download: 'https://github.com/fynx-lab/vivida-release/releases/download/v0.0.8/vivida-0.0.8-windows-x64-setup.exe',
+  // Gitee mirror for 0.0.8 has not been verified/published yet; hide the button until it is available.
+  gitee: '',
   mirror: mirrorUrl,
   sha256: installerHash,
   sizeBytes: installerSize ? Number(installerSize) : 0,
