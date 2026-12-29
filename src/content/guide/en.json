@@ -1,0 +1,150 @@
+{
+  "title": "User guide",
+  "description": "Learn to browse folders, view and zoom large images, use the photo map, edit non-destructively, export and batch-process pictures, and configure Vivida.",
+  "eyebrow": "Vivida / User guide",
+  "intro": "A practical tour of browsing, viewing, large images, the photo map, editing, export and settings in Vivida 0.0.8.",
+  "contents": "On this page",
+  "sections": [
+    {
+      "id": "start",
+      "title": "Open folders and pictures",
+      "body": [
+        "Install Vivida for your Windows user account and launch it. The left sidebar lists Places, This PC drives and your Favorites; click a folder to enter it or a picture to open the viewer.",
+        "Open a folder or picture from the toolbar. You can also pass a folder or picture path on the command line, drop files or folders onto the window, or use the optional Explorer context-menu commands. Opening a picture from Explorer loads its folder so Back shows the other pictures."
+      ],
+      "image": "/hero.png",
+      "image_alt": "Vivida grid with folders, thumbnails, sidebar places and favorites",
+      "caption": "Folders come first, then pictures; the sidebar keeps places and favorite folders close."
+    },
+    {
+      "id": "grid",
+      "title": "Browse, select and organize",
+      "body": [
+        "Sort by name, modified date or size. Scroll with the wheel or scrollbar; hold Ctrl and scroll to resize thumbnails, and the chosen size is remembered. Toolbar back and forward, Alt+Left/Right and mouse side buttons move through folder history; the star saves the current folder to Favorites.",
+        "Select with a click, Ctrl+click to add or Shift+click for a range. Ctrl+C, Ctrl+X and Ctrl+V exchange files with File Explorer; deleting a selection asks first and sends files to the Recycle Bin. F2 renames, Ctrl+F filters the current folder, and the right-click menu offers Open, Edit, Copy path, Copy file, Cut, Copy image, Show in File Explorer, Rename and Delete."
+      ],
+      "image": "/guide/grid-menu.png",
+      "image_alt": "Grid with an image context menu showing aligned icons",
+      "caption": "The grid context menu includes editing, file operations, copy path and copy image."
+    },
+    {
+      "id": "viewer",
+      "title": "View and navigate pictures",
+      "body": [
+        "Click a thumbnail to open the viewer. Zoom with the wheel around the pointer, drag to pan and double-click to switch between fit and 100%; the bottom-right controls and 0/1 also fit or show actual pixels. R or Shift+R rotates only the view, never the file.",
+        "The top bar moves between pictures and opens fullscreen; the info button shows file details, an RGB histogram, dominant colors and EXIF data. GIF, animated WebP, APNG and AVIF play with pause and a timeline. Large previews follow the file and monitor color profiles, and neighboring pictures preload in the background."
+      ],
+      "image": "/hero-2.png",
+      "image_alt": "Viewer with the info panel showing a color histogram and dominant colors",
+      "caption": "Zoom, pan, rotate the view and read file details without changing the original."
+    },
+    {
+      "id": "huge",
+      "title": "Very large images and minimap",
+      "body": [
+        "Very large pictures load sharp tiles for the area on screen in a bounded cache, so the picture stays movable while missing tiles finish; a spinner marks areas still loading. Use the zoom keys, wheel or drag to inspect details.",
+        "For pictures wider or taller than 8192 pixels (or over 32 megapixels) a minimap appears in the bottom-left corner. Click or drag inside it to move the view; clicking while fitted switches to 100% at that position. Uncompressed CMYK TIFFs are sampled by row and column instead of decoding the whole file."
+      ],
+      "image": "/guide/huge.webp",
+      "image_alt": "Viewer at 100% showing detail tiles and the minimap in the bottom-left corner",
+      "caption": "The minimap at the bottom-left moves the view; detail tiles load as you zoom in."
+    },
+    {
+      "id": "map",
+      "title": "Browse photos by location",
+      "body": [
+        "Switch a folder from the grid to Map with the toolbar button. Vivida reads GPS data only from photos in the current folder; nearby photos group into markers, a marker that can split zooms in, and one that cannot shows a preview. Open a photo in the viewer and return to the same map.",
+        "Settings → Map chooses the Windows proxy, a direct connection or one HTTP proxy, sets the tile cache from 100 to 2000 MB (300 MB by default) and decides when a hidden map releases memory. Tiles are cached under %LOCALAPPDATA%\\Vivida\\MapTiles; map data © OpenFreeMap / OpenMapTiles / OpenStreetMap."
+      ],
+      "image": "/map.png",
+      "image_alt": "Photo map with GPS markers and a house preview card",
+      "caption": "Photos with GPS in the current folder appear on the map; no location is uploaded."
+    },
+    {
+      "id": "formats",
+      "title": "Formats and optional codecs",
+      "body": [
+        "Vivida previews PNG, JPEG, WebP, TIFF, GIF, AVIF, HEIC/HEIF, BMP, TGA, ICO, PSD and SVG. Animated GIF, WebP, APNG and AVIF play in the viewer with pause, timeline scrubbing and looping.",
+        "Optional plugin DLLs beside the app add common camera RAW formats (DNG, ARW, NEF, RAF and others; support varies by camera) and Lottie animations (.lot, .lottie). Remove the plugin DLLs from the plugins folder if you do not need them. JPEG XL is not supported."
+      ],
+      "image": "/animate.png",
+      "image_alt": "Animated image playback in the viewer",
+      "caption": "Animated WebP, APNG and AVIF join GIF playback with timeline controls."
+    },
+    {
+      "id": "editor",
+      "title": "Edit pictures non-destructively",
+      "body": [
+        "Open the current picture in the editor with the pencil button or E. Every change is a step in an operation chain backed by a private baseline snapshot, so the original file stays untouched until you save. Undo, redo, jump in the History panel, compare with the original or use Split compare.",
+        "Tools include crop, resize presets, rotate and flip, arbitrary-angle straightening, perspective correction, brightness/contrast/saturation/temperature adjustment, mosaic/blur/solid redaction, and annotations (rectangle, ellipse, arrow, highlight, freehand brush, numbered badges and text typed directly on the picture; Enter confirms, Esc cancels). Shapes preview live while dragging, colors come from a full color picker, and width or text size uses three dot buttons."
+      ],
+      "image": "/guide/editor.png",
+      "image_alt": "Editor with annotation tools, numbered badges, text and live shape preview",
+      "caption": "Edit non-destructively with the tool rail, operations and history."
+    },
+    {
+      "id": "export",
+      "title": "Save, export and batch recipes",
+      "body": [
+        "Save or export as PNG, JPEG, WebP, TIFF, AVIF or single-page PDF. Output settings set JPEG, WebP and AVIF quality, optionally strip EXIF, GPS and embedded thumbnails, and show an estimated file size before saving. JPEG rotations, flips and aligned crops are saved losslessly when possible; otherwise Vivida re-encodes and tells you.",
+        "Copy the edited image at full resolution with Ctrl+Shift+C. Duplicate a tab as a variant, restore unsaved tabs on the next launch, or process many pictures with File → Batch recipe (orientation, straighten, light/color and long-edge resize; written to a separate folder without overwriting originals by default). HEIC, RAW, PSD, SVG and PDF sources are read-only and can be exported to a new file."
+      ],
+      "image": "/guide/batch.png",
+      "image_alt": "Batch recipe dialog with orientation, straighten, brightness, contrast and saturation controls",
+      "caption": "Batch recipes apply size-independent steps to many pictures without overwriting originals by default."
+    },
+    {
+      "id": "settings",
+      "title": "Settings and desktop integration",
+      "body": [
+        "Settings → Language switches among English, 简体中文, 繁體中文, 日本語, 한국어, Français, Deutsch and Español. Settings → File associations registers or removes file types and can show “Open with Vivida” and “Edit with Vivida” in the Explorer context menu. Settings → Shortcuts assigns up to three keyboard or mouse slots per command.",
+        "The sun/moon button switches dark and light themes; an open editor follows the viewer theme. Settings → About checks for updates (about one minute after launch and on demand). Favorite folders also appear in the taskbar jump list where Windows supports it. The installer is not code-signed, so SmartScreen may warn; file associations are never changed silently."
+      ]
+    }
+  ],
+  "shortcuts_title": "Keyboard shortcuts",
+  "shortcuts_intro": "The grid and viewer keys respond when the window has focus. Most editor commands are also in its menus.",
+  "keys": "Keys",
+  "action": "Action",
+  "groups": [
+    {
+      "title": "In the grid",
+      "items": [
+        ["↑ ↓ ← → / Home / End", "Move selection and scroll it into view"],
+        ["Enter / double-click", "Open the selected folder or picture"],
+        ["Backspace", "Go up to the parent folder"],
+        ["F2", "Rename the selected item"],
+        ["Delete", "Send the selected files to the Recycle Bin"],
+        ["Ctrl + C / X / V", "Copy, cut and paste files with File Explorer"],
+        ["Ctrl + F", "Filter the current folder by file name"],
+        ["Ctrl + wheel", "Resize grid thumbnails"],
+        ["Alt + ← / →", "Back and forward in folder history"]
+      ]
+    },
+    {
+      "title": "In the viewer",
+      "items": [
+        ["← / → or A / D", "Previous or next picture"],
+        ["Home / End", "First or last picture"],
+        ["+ / − / 0 / 1", "Zoom in, zoom out, fit, actual size"],
+        ["R / Shift + R", "Rotate the view clockwise or counterclockwise"],
+        ["E", "Open the current picture in the editor"],
+        ["F11", "Borderless fullscreen (toolbar hides automatically)"],
+        ["Esc / Backspace", "Leave fullscreen, or return to the grid"],
+        ["Wheel / drag / double-click", "Zoom, pan, or switch between fit and 100%"]
+      ]
+    },
+    {
+      "title": "In the editor",
+      "items": [
+        ["Ctrl + O", "Open pictures as tabs"],
+        ["Ctrl + S / Ctrl + Shift + S", "Save / Save as"],
+        ["Ctrl + Z / Ctrl + Y", "Undo / redo"],
+        ["Ctrl + ← / →", "Rotate left or right 90°"],
+        ["Ctrl + Shift + H / V", "Flip horizontally or vertically"],
+        ["Ctrl + Shift + C", "Copy the edited image to the clipboard"],
+        ["0 / 1", "Fit / actual size in the editor canvas"]
+      ]
+    }
+  ]
+}

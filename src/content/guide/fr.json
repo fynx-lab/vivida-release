@@ -1,0 +1,150 @@
+{
+  "title": "Guide d'utilisation",
+  "description": "Apprenez à parcourir les dossiers, afficher et agrandir de très grandes images, utiliser la carte photo, modifier sans destruction, exporter et traiter des images par lots, et configurer Vivida.",
+  "eyebrow": "Vivida / Guide d'utilisation",
+  "intro": "Un tour pratique de la navigation, de l'affichage, des images géantes, de la carte photo, de l'édition, de l'export et des réglages dans Vivida 0.0.8.",
+  "contents": "Sur cette page",
+  "sections": [
+    {
+      "id": "start",
+      "title": "Ouvrir des dossiers et des images",
+      "body": [
+        "Installez Vivida pour votre compte utilisateur Windows et lancez-le. La barre latérale gauche liste Emplacements, les lecteurs de Ce PC et vos Favoris ; cliquez sur un dossier pour y entrer ou sur une image pour ouvrir la visionneuse.",
+        "Ouvrez un dossier ou une image depuis la barre d'outils. Vous pouvez aussi passer un chemin de dossier ou d'image en ligne de commande, déposer des fichiers ou dossiers sur la fenêtre, ou utiliser les commandes facultatives du menu contextuel de l'Explorateur. Ouvrir une image depuis l'Explorateur charge son dossier afin que Retour affiche les autres images."
+      ],
+      "image": "/hero.png",
+      "image_alt": "Grille Vivida avec dossiers, vignettes, emplacements et favoris dans la barre latérale",
+      "caption": "Les dossiers d'abord, puis les images ; la barre latérale garde les emplacements et les dossiers favoris à portée de main."
+    },
+    {
+      "id": "grid",
+      "title": "Parcourir, sélectionner et organiser",
+      "body": [
+        "Triez par nom, date de modification ou taille. Faites défiler avec la molette ou l'ascenseur ; maintenez Ctrl et faites défiler pour redimensionner les vignettes, la taille choisie est mémorisée. Les boutons Précédent/Suivant, Alt+Left/Right et les boutons latéraux de la souris parcourent l'historique des dossiers ; l'étoile enregistre le dossier dans Favoris.",
+        "Cliquez pour sélectionner, Ctrl+clic pour ajouter ou Maj+clic pour une plage. Ctrl+C, Ctrl+X et Ctrl+V échangent des fichiers avec l'Explorateur ; supprimer une sélection demande confirmation puis envoie les fichiers à la Corbeille. F2 renomme, Ctrl+F filtre le dossier courant, et le menu contextuel propose Ouvrir, Modifier, Copier le chemin, Copier le fichier, Couper, Copier l'image, Afficher dans l'Explorateur, Renommer et Supprimer."
+      ],
+      "image": "/guide/grid-menu.png",
+      "image_alt": "Grille avec le menu contextuel d'une image aux icônes alignées",
+      "caption": "Le menu contextuel de la grille inclut l'édition, les opérations de fichiers, la copie du chemin et de l'image."
+    },
+    {
+      "id": "viewer",
+      "title": "Afficher et parcourir les images",
+      "body": [
+        "Cliquez sur une vignette pour ouvrir la visionneuse. Zoomez à la molette autour du pointeur, glissez pour déplacer et double-cliquez pour basculer entre ajustement et 100 % ; les contrôles en bas à droite et 0/1 ajustent ou affichent aussi les pixels réels. R ou Shift+R ne fait pivoter que l'affichage, jamais le fichier.",
+        "La barre supérieure change d'image et ouvre le plein écran ; le bouton d'information affiche les détails du fichier, un histogramme RVB, les couleurs dominantes et les données EXIF. GIF, WebP animé, APNG et AVIF se lisent avec pause et chronologie. Les grands aperçus suivent les profils du fichier puis de l'écran, et les images voisines sont préchargées en arrière-plan."
+      ],
+      "image": "/hero-2.png",
+      "image_alt": "Visionneuse avec le panneau d'information affichant l'histogramme et les couleurs dominantes",
+      "caption": "Zoomez, déplacez, faites pivoter l'affichage et lisez les détails sans modifier l'original."
+    },
+    {
+      "id": "huge",
+      "title": "Très grandes images et mini-carte",
+      "body": [
+        "Les très grandes images chargent des tuiles nettes de la zone affichée dans un cache limité, afin que l'image reste déplaçable pendant le chargement des tuiles manquantes ; un indicateur marque les zones encore en cours de décodage. Utilisez les touches de zoom, la molette ou le glissement pour examiner les détails.",
+        "Pour les images de plus de 8192 pixels de large ou de haut (ou de plus de 32 mégapixels), une mini-carte apparaît en bas à gauche. Cliquez ou glissez dedans pour déplacer la vue ; un clic en mode ajusté passe à 100 % à cet endroit. Les TIFF CMJN non compressés sont échantillonnés par ligne et colonne au lieu de décoder tout le fichier."
+      ],
+      "image": "/guide/huge.webp",
+      "image_alt": "Visionneuse à 100 % montrant les tuiles de détail et la mini-carte en bas à gauche",
+      "caption": "La mini-carte en bas à gauche déplace la vue ; les tuiles de détail se chargent en zoomant."
+    },
+    {
+      "id": "map",
+      "title": "Parcourir les photos par lieu",
+      "body": [
+        "Basculez un dossier de la grille vers Carte avec le bouton de la barre d'outils. Vivida lit les données GPS uniquement pour les photos du dossier courant ; les photos proches sont regroupées en marqueurs, un marqueur divisible zoome et un marqueur indivisible affiche un aperçu. Ouvrez une photo dans la visionneuse puis revenez à la même carte.",
+        "Paramètres → Carte choisit le proxy Windows, une connexion directe ou un proxy HTTP, règle le cache de tuiles de 100 à 2000 Mo (300 Mo par défaut) et décide quand une carte masquée libère la mémoire. Les tuiles sont en cache sous %LOCALAPPDATA%\\Vivida\\MapTiles ; données cartographiques © OpenFreeMap / OpenMapTiles / OpenStreetMap."
+      ],
+      "image": "/map.png",
+      "image_alt": "Carte photo avec marqueurs GPS et carte d'aperçu d'une maison",
+      "caption": "Les photos avec GPS du dossier courant apparaissent sur la carte ; aucune position n'est envoyée."
+    },
+    {
+      "id": "formats",
+      "title": "Formats et codecs facultatifs",
+      "body": [
+        "Vivida prévisualise PNG, JPEG, WebP, TIFF, GIF, AVIF, HEIC/HEIF, BMP, TGA, ICO, PSD et SVG. GIF animé, WebP, APNG et AVIF se lisent dans la visionneuse avec pause, chronologie et lecture en boucle.",
+        "Des DLL enfichables facultatives placées près de l'application ajoutent les formats RAW courants (DNG, ARW, NEF, RAF et autres ; la prise en charge varie selon l'appareil) et les animations Lottie (.lot, .lottie). Supprimez les DLL de plugins du dossier plugins si vous n'en avez pas besoin. JPEG XL n'est pas pris en charge."
+      ],
+      "image": "/animate.png",
+      "image_alt": "Lecture d'une image animée dans la visionneuse",
+      "caption": "WebP animé, APNG et AVIF rejoignent les GIF avec les contrôles de chronologie."
+    },
+    {
+      "id": "editor",
+      "title": "Modifier les images sans destruction",
+      "body": [
+        "Ouvrez l'image courante dans l'éditeur avec le bouton crayon ou E. Chaque modification est une étape d'une chaîne d'opérations adossée à un instantané de référence privé ; le fichier original reste intact jusqu'à l'enregistrement. Annulez, rétablissez, sautez dans le panneau Historique, comparez avec l'original ou utilisez la comparaison côte à côte.",
+        "Les outils incluent recadrage, préréglages de taille, rotation et miroir, redressement à angle libre, correction de perspective, réglages luminosité/contraste/saturation/température, masquage mosaïque/flou/opaque et annotations (rectangle, ellipse, flèche, surlignage, pinceau libre, pastilles numérotées et texte saisi directement sur l'image ; Entrée valide, Échap annule). Les formes s'affichent en direct pendant le glissement, les couleurs viennent d'un sélecteur complet et l'épaisseur ou la taille du texte de trois boutons en points."
+      ],
+      "image": "/guide/editor.png",
+      "image_alt": "Éditeur avec outils d'annotation, pastilles numérotées, texte et aperçu direct des formes",
+      "caption": "Modifiez sans destruction avec la barre d'outils, la chaîne d'opérations et l'historique."
+    },
+    {
+      "id": "export",
+      "title": "Enregistrer, exporter et recettes par lots",
+      "body": [
+        "Enregistrez ou exportez en PNG, JPEG, WebP, TIFF, AVIF ou PDF d'une page. Les paramètres de sortie règlent la qualité JPEG, WebP et AVIF, permettent de supprimer EXIF, GPS et vignettes intégrées, et affichent une estimation de taille avant l'enregistrement. Les rotations, miroirs et recadrages alignés JPEG sont enregistrés sans perte quand c'est possible ; sinon Vivida réencode et vous prévient.",
+        "Copiez l'image modifiée en pleine résolution avec Ctrl+Shift+C. Dupliquez un onglet en variante, restaurez les onglets non enregistrés au prochain lancement ou traitez de nombreuses images avec Fichier → Recette par lots (orientation, redressement, lumière/couleur, taille du grand côté ; écrit dans un dossier séparé sans écraser les originaux par défaut). Les sources HEIC, RAW, PSD, SVG et PDF sont en lecture seule et peuvent être exportées dans un nouveau fichier."
+      ],
+      "image": "/guide/batch.png",
+      "image_alt": "Boîte de dialogue de recette par lots avec orientation, redressement, luminosité, contraste et saturation",
+      "caption": "Les recettes par lots appliquent des étapes indépendantes de la taille à de nombreuses images sans écraser les originaux par défaut."
+    },
+    {
+      "id": "settings",
+      "title": "Paramètres et intégration au bureau",
+      "body": [
+        "Paramètres → Langue bascule entre English, 简体中文, 繁體中文, 日本語, 한국어, Français, Deutsch et Español. Paramètres → Associations de fichiers enregistre ou supprime des types de fichiers et peut afficher « Ouvrir avec Vivida » et « Modifier avec Vivida » dans le menu contextuel de l'Explorateur. Paramètres → Raccourcis attribue jusqu'à trois combinaisons clavier ou souris par commande.",
+        "Le bouton soleil/lune bascule entre thèmes sombre et clair ; un éditeur ouvert suit le thème de la visionneuse. Paramètres → À propos vérifie les mises à jour (environ une minute après le lancement et à la demande). Les dossiers favoris apparaissent aussi dans la liste de raccourcis de la barre des tâches lorsque Windows le prend en charge. L'installateur n'est pas signé, SmartScreen peut avertir ; les associations de fichiers ne changent jamais silencieusement."
+      ]
+    }
+  ],
+  "shortcuts_title": "Raccourcis clavier",
+  "shortcuts_intro": "Les touches de la grille et de la visionneuse répondent lorsque la fenêtre a le focus. La plupart des commandes de l'éditeur sont aussi dans ses menus.",
+  "keys": "Touches",
+  "action": "Action",
+  "groups": [
+    {
+      "title": "Dans la grille",
+      "items": [
+        ["↑ ↓ ← → / Home / End", "Déplacer la sélection et l'afficher"],
+        ["Entrée / double-clic", "Ouvrir le dossier ou l'image sélectionné"],
+        ["Retour arrière", "Remonter au dossier parent"],
+        ["F2", "Renommer l'élément sélectionné"],
+        ["Suppr", "Envoyer les fichiers sélectionnés à la Corbeille"],
+        ["Ctrl + C / X / V", "Copier, couper et coller des fichiers avec l'Explorateur"],
+        ["Ctrl + F", "Filtrer le dossier courant par nom de fichier"],
+        ["Ctrl + molette", "Redimensionner les vignettes de la grille"],
+        ["Alt + ← / →", "Précédent et suivant dans l'historique des dossiers"]
+      ]
+    },
+    {
+      "title": "Dans la visionneuse",
+      "items": [
+        ["← / → ou A / D", "Image précédente ou suivante"],
+        ["Home / End", "Première ou dernière image"],
+        ["+ / − / 0 / 1", "Zoom avant, zoom arrière, ajuster, taille réelle"],
+        ["R / Shift + R", "Faire pivoter la vue dans le sens horaire ou antihoraire"],
+        ["E", "Ouvrir l'image courante dans l'éditeur"],
+        ["F11", "Plein écran sans bordure (barre d'outils masquée automatiquement)"],
+        ["Échap / Retour arrière", "Quitter le plein écran ou revenir à la grille"],
+        ["Molette / glisser / double-clic", "Zoomer, déplacer ou basculer entre ajustement et 100 %"]
+      ]
+    },
+    {
+      "title": "Dans l'éditeur",
+      "items": [
+        ["Ctrl + O", "Ouvrir des images en onglets"],
+        ["Ctrl + S / Ctrl + Shift + S", "Enregistrer / Enregistrer sous"],
+        ["Ctrl + Z / Ctrl + Y", "Annuler / rétablir"],
+        ["Ctrl + ← / →", "Pivoter à gauche ou à droite de 90°"],
+        ["Ctrl + Shift + H / V", "Miroir horizontal ou vertical"],
+        ["Ctrl + Shift + C", "Copier l'image modifiée dans le presse-papiers"],
+        ["0 / 1", "Ajuster / taille réelle dans le canevas de l'éditeur"]
+      ]
+    }
+  ]
+}

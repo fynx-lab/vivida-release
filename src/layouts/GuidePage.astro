@@ -1,0 +1,46 @@
+---
+import SiteFrame from './SiteFrame.astro';
+import { asset, type Locale } from '../lib/site';
+import { guides } from '../lib/guide';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const g = guides[locale];
+---
+<SiteFrame locale={locale} page="guide" title={`${g.title} — Vivida`} description={g.description}>
+  <main class="document-page wrap">
+    <header class="document-hero guide-hero">
+      <p class="eyebrow">{g.eyebrow}</p>
+      <h1>{g.title}</h1>
+      <p>{g.intro}</p>
+      <nav class="guide-toc" aria-label={g.contents}>
+        <span>{g.contents}</span>
+        <ul>
+          {g.sections.map((section) => <li><a href={`#${section.id}`}>{section.title}</a></li>)}
+          <li><a href="#shortcuts">{g.shortcuts_title}</a></li>
+        </ul>
+      </nav>
+    </header>
+    <div class="guide-body">
+      {g.sections.map((section, index) => <article class="guide-section" id={section.id}>
+        <span class="section-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+        <h2>{section.title}</h2>
+        {section.body.map((paragraph) => <p>{paragraph}</p>)}
+        {section.image && <figure class="guide-figure">
+          <img src={asset(section.image)} alt={section.image_alt ?? ''} loading="lazy" decoding="async" />
+          {section.caption && <figcaption>{section.caption}</figcaption>}
+        </figure>}
+      </article>)}
+      <section id="shortcuts" class="guide-section guide-shortcuts">
+        <span class="section-number" aria-hidden="true">{String(g.sections.length + 1).padStart(2, '0')}</span>
+        <h2>{g.shortcuts_title}</h2>
+        <p>{g.shortcuts_intro}</p>
+        {g.groups.map((group) => <div class="shortcut-group">
+          <h3>{group.title}</h3>
+          <div class="shortcut-head"><span>{g.keys}</span><span>{g.action}</span></div>
+          <dl>{group.items.map(([keys, action]) => <div class="shortcut-row"><dt><kbd>{keys}</kbd></dt><dd>{action}</dd></div>)}</dl>
+        </div>)}
+      </section>
+    </div>
+  </main>
+</SiteFrame>

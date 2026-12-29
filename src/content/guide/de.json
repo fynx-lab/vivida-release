@@ -1,0 +1,150 @@
+{
+  "title": "Anleitung",
+  "description": "Lernen Sie, Ordner zu durchsuchen, sehr große Bilder anzuzeigen und zu zoomen, die Fotokarte zu nutzen, nicht-destruktiv zu bearbeiten, Bilder zu exportieren und im Stapel zu verarbeiten sowie Vivida einzurichten.",
+  "eyebrow": "Vivida / Anleitung",
+  "intro": "Ein praktischer Rundgang durch Browsen, Anzeigen, riesige Bilder, Fotokarte, Bearbeiten, Export und Einstellungen in Vivida 0.0.8.",
+  "contents": "Auf dieser Seite",
+  "sections": [
+    {
+      "id": "start",
+      "title": "Ordner und Bilder öffnen",
+      "body": [
+        "Installieren Sie Vivida für Ihr Windows-Benutzerkonto und starten Sie es. Die linke Seitenleiste zeigt Orte, Laufwerke von Dieser PC und Ihre Favoriten; klicken Sie auf einen Ordner, um hineinzugehen, oder auf ein Bild, um den Betrachter zu öffnen.",
+        "Öffnen Sie einen Ordner oder ein Bild über die Symbolleiste. Sie können auch einen Ordner- oder Bildpfad auf der Kommandozeile übergeben, Dateien oder Ordner auf das Fenster ziehen oder die optionalen Befehle im Explorer-Kontextmenü verwenden. Beim Öffnen eines Bildes aus dem Explorer wird sein Ordner geladen, sodass Zurück die anderen Bilder zeigt."
+      ],
+      "image": "/hero.png",
+      "image_alt": "Vivida-Raster mit Ordnern, Miniaturansichten, Orten und Favoriten in der Seitenleiste",
+      "caption": "Zuerst Ordner, dann Bilder; die Seitenleiste hält Orte und Lieblingsordner griffbereit."
+    },
+    {
+      "id": "grid",
+      "title": "Durchsuchen, auswählen und ordnen",
+      "body": [
+        "Sortieren Sie nach Name, Änderungsdatum oder Größe. Blättern Sie mit Mausrad oder Bildlaufleiste; halten Sie Strg gedrückt und scrollen Sie, um Miniaturansichten zu skalieren – die gewählte Größe wird gemerkt. Zurück/Vorwärts in der Symbolleiste, Alt+Left/Right und Seitentasten der Maus bewegen sich durch den Ordnerverlauf; der Stern speichert den aktuellen Ordner in Favoriten.",
+        "Klicken zum Auswählen, Strg+Klick zum Hinzufügen, Umschalt+Klick für einen Bereich. Ctrl+C, Ctrl+X und Ctrl+V tauschen Dateien mit dem Explorer aus; das Löschen einer Auswahl fragt zuerst nach und verschiebt Dateien in den Papierkorb. F2 benennt um, Ctrl+F filtert den aktuellen Ordner, und das Rechtsklickmenü bietet Öffnen, Bearbeiten, Pfad kopieren, Datei kopieren, Ausschneiden, Bild kopieren, Im Explorer anzeigen, Umbenennen und Löschen."
+      ],
+      "image": "/guide/grid-menu.png",
+      "image_alt": "Raster mit dem Bild-Kontextmenü und ausgerichteten Symbolen",
+      "caption": "Das Raster-Kontextmenü enthält Bearbeiten, Dateiaktionen, Pfad kopieren und Bild kopieren."
+    },
+    {
+      "id": "viewer",
+      "title": "Bilder anzeigen und wechseln",
+      "body": [
+        "Klicken Sie auf eine Miniatur, um den Betrachter zu öffnen. Zoomen Sie mit dem Mausrad um den Zeiger, ziehen Sie zum Verschieben und doppelklicken Sie, um zwischen Einpassen und 100 % zu wechseln; die Steuerung unten rechts und 0/1 passen ebenfalls ein oder zeigen echte Pixel. R oder Shift+R dreht nur die Anzeige, nie die Datei.",
+        "Die obere Leiste wechselt zwischen Bildern und öffnet den Vollbildmodus; die Info-Schaltfläche zeigt Dateidetails, ein RGB-Histogramm, dominante Farben und EXIF-Daten. GIF, animiertes WebP, APNG und AVIF werden mit Pause und Zeitleiste abgespielt. Große Vorschauen folgen dem Datei- und dem Monitorprofil, benachbarte Bilder werden im Hintergrund vorgeladen."
+      ],
+      "image": "/hero-2.png",
+      "image_alt": "Betrachter mit Infobereich, Histogramm und dominanten Farben",
+      "caption": "Zoomen, verschieben, drehen und Dateidetails lesen, ohne das Original zu ändern."
+    },
+    {
+      "id": "huge",
+      "title": "Sehr große Bilder und Minikarte",
+      "body": [
+        "Sehr große Bilder laden scharfe Kacheln des sichtbaren Bereichs in einen begrenzten Cache, sodass das Bild während des Nachladens fehlender Kacheln bedienbar bleibt; ein Dreh-Symbol markiert noch dekodierende Bereiche. Mit Zoomtasten, Mausrad oder Ziehen Details ansehen.",
+        "Bei Bildern mit mehr als 8192 Pixeln Breite oder Höhe (oder über 32 Megapixel) erscheint unten links eine Minikarte. Klicken oder ziehen Sie darin, um die Ansicht zu bewegen; ein Klick in der eingepassten Ansicht wechselt dort auf 100 %. Unkomprimierte CMYK-TIFFs werden zeilen- und spaltenweise abgetastet, statt die ganze Datei zu dekodieren."
+      ],
+      "image": "/guide/huge.webp",
+      "image_alt": "Betrachter bei 100 % mit Detailkacheln und Minikarte unten links",
+      "caption": "Die Minikarte unten links verschiebt die Ansicht; beim Zoomen werden scharfe Detailkacheln geladen."
+    },
+    {
+      "id": "map",
+      "title": "Fotos nach Ort durchsuchen",
+      "body": [
+        "Wechseln Sie einen Ordner mit der Symbolleisten-Schaltfläche vom Raster zur Karte. Vivida liest GPS-Daten nur aus Fotos des aktuellen Ordners; nahe Fotos werden zu Markern gruppiert, ein teilbarer Marker zoomt, ein nicht teilbarer zeigt eine Vorschau. Öffnen Sie ein Foto im Betrachter und kehren Sie zur selben Karte zurück.",
+        "Einstellungen → Karte wählt den Windows-Proxy, eine Direktverbindung oder einen HTTP-Proxy, stellt den Kachelcache auf 100 bis 2000 MB (Standard 300 MB) ein und legt fest, wann eine ausgeblendete Karte Speicher freigibt. Kacheln liegen unter %LOCALAPPDATA%\\Vivida\\MapTiles; Kartendaten © OpenFreeMap / OpenMapTiles / OpenStreetMap."
+      ],
+      "image": "/map.png",
+      "image_alt": "Fotokarte mit GPS-Markern und Vorschaukarte eines Hauses",
+      "caption": "Fotos mit GPS im aktuellen Ordner erscheinen auf der Karte; keine Standorte werden hochgeladen."
+    },
+    {
+      "id": "formats",
+      "title": "Formate und optionale Codecs",
+      "body": [
+        "Vivida zeigt PNG, JPEG, WebP, TIFF, GIF, AVIF, HEIC/HEIF, BMP, TGA, ICO, PSD und SVG an. Animierte GIF, WebP, APNG und AVIF werden im Betrachter mit Pause, Zeitleiste und Schleife abgespielt.",
+        "Optionale Plugin-DLLs neben der Anwendung ergänzen gängige Kamera-RAW-Formate (DNG, ARW, NEF, RAF und andere; je nach Kamera unterschiedlich) und Lottie-Animationen (.lot, .lottie). Entfernen Sie die Plugin-DLLs aus dem plugins-Ordner, wenn Sie sie nicht brauchen. JPEG XL wird nicht unterstützt."
+      ],
+      "image": "/animate.png",
+      "image_alt": "Wiedergabe eines animierten Bildes im Betrachter",
+      "caption": "Animiertes WebP, APNG und AVIF ergänzen GIF mit Zeitleisten-Steuerung."
+    },
+    {
+      "id": "editor",
+      "title": "Bilder nicht-destruktiv bearbeiten",
+      "body": [
+        "Öffnen Sie das aktuelle Bild mit der Stift-Schaltfläche oder E im Editor. Jede Änderung ist ein Schritt einer operationskette mit privatem Referenz-Snapshot, sodass die Originaldatei bis zum Speichern unberührt bleibt. Rückgängig, Wiederholen, im Verlauf springen, mit dem Original vergleichen oder geteilter Vergleich nutzen.",
+        "Werkzeuge: Zuschneiden, Größenpresets, Drehen und Spiegeln, freies Geraderücken, Perspektivkorrektur, Helligkeit/Kontrast/Sättigung/Farbtemperatur, Mosaik-/Weichzeichner-/Vollton-Schwärzung und Anmerkungen (Rechteck, Ellipse, Pfeil, Markierung, Freihandpinsel, nummerierte Abzeichen und Text direkt auf dem Bild; Enter bestätigt, Esc bricht ab). Formen werden beim Ziehen live angezeigt, Farben kommen aus einer vollständigen Farbauswahl, Breite oder Textgröße aus drei Punkt-Schaltflächen."
+      ],
+      "image": "/guide/editor.png",
+      "image_alt": "Editor mit Anmerkungswerkzeugen, nummerierten Abzeichen, Text und Live-Formvorschau",
+      "caption": "Nicht-destruktiv bearbeiten mit Werkzeugleiste, operationskette und Verlauf."
+    },
+    {
+      "id": "export",
+      "title": "Speichern, exportieren und Stapelrezepte",
+      "body": [
+        "Speichern oder exportieren Sie als PNG, JPEG, WebP, TIFF, AVIF oder einseitiges PDF. Ausgabeeinstellungen legen JPEG-, WebP- und AVIF-Qualität fest, entfernen optional EXIF, GPS und eingebettete Miniaturen und zeigen vor dem Speichern eine Größenschätzung. JPEG-Drehungen, Spiegelungen und ausgerichtete Zuschnitte werden wenn möglich verlustfrei gespeichert; sonst kodiert Vivida neu und informiert Sie.",
+        "Kopieren Sie das bearbeitete Bild mit Ctrl+Shift+C in voller Auflösung. Duplizieren Sie einen Tab als Variante, stellen Sie ungespeicherte Tabs beim nächsten Start wieder her oder verarbeiten Sie viele Bilder mit Datei → Stapelrezept (Ausrichtung, Geraderücken, Licht/Farbe, lange Kante; standardmäßig in einen separaten Ordner ohne Originale zu überschreiben). HEIC-, RAW-, PSD-, SVG- und PDF-Quellen sind schreibgeschützt und können in eine neue Datei exportiert werden."
+      ],
+      "image": "/guide/batch.png",
+      "image_alt": "Stapelrezept-Dialog mit Ausrichtung, Geraderücken, Helligkeit, Kontrast und Sättigung",
+      "caption": "Stapelrezepte wenden größenunabhängige Schritte auf viele Bilder an, ohne standardmäßig Originale zu überschreiben."
+    },
+    {
+      "id": "settings",
+      "title": "Einstellungen und Desktop-Integration",
+      "body": [
+        "Einstellungen → Sprache wechselt zwischen English, 简体中文, 繁體中文, 日本語, 한국어, Français, Deutsch und Español. Einstellungen → Dateizuordnungen registriert oder entfernt Dateitypen und kann „Mit Vivida öffnen“ und „Mit Vivida bearbeiten“ im Explorer-Kontextmenü anzeigen. Einstellungen → Tastenkürzel vergibt bis zu drei Tastatur- oder Mausplätze pro Befehl.",
+        "Die Sonne-/Mond-Schaltfläche wechselt zwischen dunklem und hellem Design; ein geöffneter Editor folgt dem Design des Betrachters. Einstellungen → Überprüfung prüft auf Updates (etwa eine Minute nach dem Start und auf Wunsch). Favoritenordner erscheinen auch in der Taskleisten-Sprungliste, sofern Windows dies unterstützt. Der Installer ist nicht signiert, SmartScreen kann warnen; Dateizuordnungen werden nie still geändert."
+      ]
+    }
+  ],
+  "shortcuts_title": "Tastenkürzel",
+  "shortcuts_intro": "Raster- und Betrachtertasten wirken bei fokussiertem Fenster. Die meisten Editorbefehle stehen auch in den Menüs.",
+  "keys": "Tasten",
+  "action": "Aktion",
+  "groups": [
+    {
+      "title": "Im Raster",
+      "items": [
+        ["↑ ↓ ← → / Home / End", "Auswahl bewegen und sichtbar scrollen"],
+        ["Enter / Doppelklick", "Ausgewählten Ordner oder das Bild öffnen"],
+        ["Rücktaste", "Zum übergeordneten Ordner wechseln"],
+        ["F2", "Ausgewähltes Element umbenennen"],
+        ["Entf", "Ausgewählte Dateien in den Papierkorb verschieben"],
+        ["Ctrl + C / X / V", "Dateien mit dem Explorer kopieren, ausschneiden, einfügen"],
+        ["Ctrl + F", "Aktuellen Ordner nach Dateinamen filtern"],
+        ["Ctrl + Mausrad", "Miniaturansichten im Raster skalieren"],
+        ["Alt + ← / →", "Zurück und vorwärts im Ordnerverlauf"]
+      ]
+    },
+    {
+      "title": "Im Betrachter",
+      "items": [
+        ["← / → oder A / D", "Vorheriges oder nächstes Bild"],
+        ["Home / End", "Erstes oder letztes Bild"],
+        ["+ / − / 0 / 1", "Vergrößern, verkleinern, einpassen, Originalgröße"],
+        ["R / Shift + R", "Ansicht im oder gegen den Uhrzeigersinn drehen"],
+        ["E", "Aktuelles Bild im Editor öffnen"],
+        ["F11", "Rahmenloser Vollbildmodus (Leiste blendet automatisch aus)"],
+        ["Esc / Rücktaste", "Vollbild verlassen oder zum Raster zurückkehren"],
+        ["Mausrad / Ziehen / Doppelklick", "Zoomen, verschieben oder zwischen Einpassen und 100 % wechseln"]
+      ]
+    },
+    {
+      "title": "Im Editor",
+      "items": [
+        ["Ctrl + O", "Bilder als Tabs öffnen"],
+        ["Ctrl + S / Ctrl + Shift + S", "Speichern / Speichern unter"],
+        ["Ctrl + Z / Ctrl + Y", "Rückgängig / wiederholen"],
+        ["Ctrl + ← / →", "Links oder rechts um 90° drehen"],
+        ["Ctrl + Shift + H / V", "Horizontal oder vertikal spiegeln"],
+        ["Ctrl + Shift + C", "Bearbeitetes Bild in die Zwischenablage kopieren"],
+        ["0 / 1", "Einpassen / Originalgröße auf der Editorfläche"]
+      ]
+    }
+  ]
+}

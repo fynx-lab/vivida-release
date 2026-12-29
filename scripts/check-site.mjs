@@ -11,6 +11,7 @@ const expected = (locale, page) => origin + route(locale, page);
 const local = (locale, page) => '/' + route(locale, page);
 const out = (file) => new URL(file, root);
 const assert = (condition, detail) => { if (!condition) throw new Error(detail); };
+const escapeHtml = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
 // Every locale has its own changelog content and must list the same versions.
 const changelogOrders = new Set();
@@ -28,6 +29,34 @@ for (const locale of locales) {
   changelogOrders.add(content.versions.map((entry) => entry.version).join(','));
 }
 assert(changelogOrders.size === 1, 'changelog: all locales must list the same versions');
+
+// Every locale has a translated guide with the same section ids, images and shortcut groups.
+const guideShapes = new Set();
+for (const locale of locales) {
+  const guide = JSON.parse(readFileSync(new URL(`../src/content/guide/${locale}.json`, import.meta.url), 'utf8'));
+  for (const key of ['title', 'description', 'eyebrow', 'intro', 'contents', 'shortcuts_title', 'shortcuts_intro', 'keys', 'action'])
+    assert(typeof guide[key] === 'string' && guide[key].trim(), `guide ${locale}: ${key}`);
+  assert(Array.isArray(guide.sections) && guide.sections.length >= 8, `guide ${locale}: sections`);
+  for (const section of guide.sections) {
+    assert(typeof section.id === 'string' && section.id, `guide ${locale}: section id`);
+    assert(typeof section.title === 'string' && section.title, `guide ${locale}: section title`);
+    assert(Array.isArray(section.body) && section.body.length > 0 && section.body.every((x) => typeof x === 'string' && x.trim()), `guide ${locale}: body ${section.id}`);
+    if (section.image) {
+      assert(section.image.startsWith('/'), `guide ${locale}: image path ${section.id}`);
+      assert(typeof section.image_alt === 'string' && section.image_alt.trim(), `guide ${locale}: image alt ${section.id}`);
+      assert(typeof section.caption === 'string' && section.caption.trim(), `guide ${locale}: caption ${section.id}`);
+      assert(existsSync(out(section.image.slice(1))), `guide ${locale}: missing image ${section.image}`);
+    }
+  }
+  assert(Array.isArray(guide.groups) && guide.groups.length === 3, `guide ${locale}: shortcut groups`);
+  for (const group of guide.groups) {
+    assert(typeof group.title === 'string' && group.title.trim(), `guide ${locale}: group title`);
+    assert(Array.isArray(group.items) && group.items.length > 0, `guide ${locale}: group items`);
+    for (const item of group.items) assert(Array.isArray(item) && item.length === 2 && item.every((x) => typeof x === 'string' && x.trim()), `guide ${locale}: shortcut row`);
+  }
+  guideShapes.add(JSON.stringify({ sections: guide.sections.map((s) => [s.id, s.image ?? '']), groups: guide.groups.map((g) => g.items.length) }));
+}
+assert(guideShapes.size === 1, 'guide: all locales must use the same section ids, images and shortcut row counts');
 
 for (const locale of locales) for (const page of pages) {
   const id = `${locale}/${page}`;
@@ -82,10 +111,17 @@ for (const locale of locales) for (const page of pages) {
     assert(html.includes('id="features"') && html.includes('HEIC / HEIF'), `${id}: homepage sections`);
   } else {
     assert(!html.includes(release), `${id}: no extra installer CTA`);
-    assert(!html.includes('src="/hero.png"') && !html.includes('/hero-2.png'), `${id}: no homepage slideshow`);
+    if (page === 'privacy') assert(!html.includes('src="/hero.png"') && !html.includes('/hero-2.png'), `${id}: no homepage slideshow`);
     assert(html.includes(`pageKind = "${page}"`), `${id}: root-only redirect must be disabled`);
     if (page === 'guide') {
-      for (const section of ['favorites', 'grid', 'viewer', 'map', 'shortcuts']) assert(html.includes(`id="${section}"`), `${id}: guide ${section}`);
+      const guide = JSON.parse(readFileSync(new URL(`../src/content/guide/${locale}.json`, import.meta.url), 'utf8'));
+      assert(html.includes(`<h1>${escapeHtml(guide.title)}</h1>`), `${id}: localized guide title`);
+      assert(html.includes('class="guide-toc"'), `${id}: guide contents`);
+      assert(html.includes('id="shortcuts"'), `${id}: guide shortcuts`);
+      for (const section of guide.sections) {
+        assert(html.includes(`id="${section.id}"`), `${id}: guide section ${section.id}`);
+        if (section.image) assert(html.includes(`src="${section.image}"`), `${id}: guide image ${section.image}`);
+      }
       assert(html.includes('Ctrl + C') && html.includes('Shift + R'), `${id}: shortcuts`);
     } else if (page === 'privacy') {
       for (const section of ['privacy', 'local', 'updates', 'website', 'terms', 'changes']) assert(html.includes(`id="${section}"`), `${id}: policy ${section}`);
@@ -93,7 +129,7 @@ for (const locale of locales) for (const page of pages) {
     } else if (page === 'changelog') {
       const content = JSON.parse(readFileSync(new URL(`../src/content/changelog/${locale}.json`, import.meta.url), 'utf8'));
       assert(html.includes('class="changelog-list"'), `${id}: changelog list`);
-      assert(html.includes(`<h1>${content.title}</h1>`), `${id}: localized changelog title`);
+      assert(html.includes(`<h1>${escapeHtml(content.title)}</h1>`), `${id}: localized changelog title`);
       assert(html.includes(`<span class="release-badge">${content.latest}</span>`), `${id}: latest version badge`);
       assert(html.includes(`>${content.added}</h3>`), `${id}: changelog added heading`);
       if (content.versions.some((entry) => entry.fixed.length > 0))
@@ -101,7 +137,7 @@ for (const locale of locales) for (const page of pages) {
       for (const entry of content.versions) assert(html.includes(`id="v${entry.version}"`), `${id}: release ${entry.version}`);
     }
   }
-  for (const match of html.matchAll(/(?:src|href)="(\/(?:_astro\/[^"?#]+|hero(?:-2)?\.png|huge\.png|animate\.png|map\.png|icon\.png|favicon\.ico))"/g)) {
+  for (const match of html.matchAll(/(?:src|href)="(\/(?:_astro\/[^"?#]+|hero(?:-2)?\.png|huge\.png|animate\.png|map\.png|icon\.png|favicon\.ico|guide\/[a-z0-9-]+\.(?:png|webp)))"/g)) {
     const file = match[1].slice(1);
     assert(existsSync(out(file)), `${id}: missing asset ${file}`);
   }

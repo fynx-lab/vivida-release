@@ -111,6 +111,22 @@ html:lang(de) .document-hero h1 { font-size: clamp(1.8rem, 3.8vw, 3.5rem); }
 .document-link { display: inline-block; color: var(--accent); margin-top: 10px; font-size: .9rem; text-decoration: underline; text-underline-offset: 3px; }
 .updated-date { color: var(--muted); font-size: .85rem; margin: 32px 0 9px; }
 .legal-note { padding: 14px 18px; color: #d6d0e7; background: #282436; border-left: 2px solid var(--accent); border-radius: 2px; font-size: .86rem; line-height: 1.65; }
+.guide-hero { max-width: 900px; margin-bottom: 36px; }
+.guide-toc { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line); display: grid; gap: 10px; }
+.guide-toc > span { color: var(--muted); font-size: .76rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+.guide-toc ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.guide-toc a { display: inline-flex; padding: 6px 11px; border: 1px solid var(--line); border-radius: 5px; color: #d3dadd; font-size: .82rem; transition: border-color .18s ease, color .18s ease; }
+.guide-toc a:hover { border-color: var(--accent); color: var(--text); }
+.guide-body { max-width: 940px; }
+.guide-section { border-top: 1px solid var(--line); padding-block: 31px 42px; scroll-margin-top: 20px; }
+.guide-section h2 { font-size: clamp(1.45rem, 2vw, 2rem); letter-spacing: -.035em; margin: 0 0 14px; }
+.guide-section > p { max-width: 78ch; color: #c4ccd1; font-size: 1rem; line-height: 1.8; margin: 0 0 14px; overflow-wrap: anywhere; }
+.guide-section > p:last-of-type { margin-bottom: 0; }
+.guide-figure { margin: 24px 0 0; max-width: 900px; }
+.guide-figure img { display: block; width: 100%; height: auto; border: 1px solid #3d4650; border-radius: 8px; box-shadow: 0 18px 44px #0004; background: #0d1116; }
+.guide-figure figcaption { margin-top: 10px; color: var(--muted); font-size: .84rem; line-height: 1.6; }
+.guide-shortcuts .shortcut-group:first-of-type { margin-top: 26px; }
+@media (max-width: 760px) { .guide-section { padding-block: 26px 32px; } .guide-figure { margin-top: 18px; } }
 .changelog-list { max-width: 860px; }
 .release { border-top: 1px solid var(--line); padding-block: 31px 39px; scroll-margin-top: 20px; }
 .release-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 13px; margin-bottom: 2px; }

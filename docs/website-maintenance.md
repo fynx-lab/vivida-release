@@ -12,7 +12,7 @@ npm run build
 npm run preview
 ```
 
-`npm run build` 校验八种语言、全部 32 个静态页面、链接、元数据、站点地图和镜像下载行为。更新日志的内容位于 `src/content/changelog/<locale>.json`（每个语言独立一份，按版本从新到旧列出 `added` 和 `fixed`）；新增版本时同步更新所有语言并保持版本列表一致，`scripts/check-site.mjs` 会校验。GitHub Actions 工作流 `.github/workflows/deploy.yml` 将 `dist` 发布到 GitHub Pages。Pages 应保持以 **GitHub Actions** 为发布源，并使用 `vivida.fynxlab.com` 自定义域名；不要改回仓库根目录的旧站点。`public/CNAME` 会随站点发布，Astro 的 `site` 应使用不含 `/vivida-release` 前缀的 HTTPS 自定义域名。不要提交 `dist` 或 `node_modules`。
+`npm run build` 校验八种语言、全部 32 个静态页面、链接、元数据、站点地图和镜像下载行为。更新日志的内容位于 `src/content/changelog/<locale>.json`（每个语言独立一份，按版本从新到旧列出 `added` 和 `fixed`）；新增版本时同步更新所有语言并保持版本列表一致，`scripts/check-site.mjs` 会校验。使用说明的内容位于 `src/content/guide/<locale>.json`（分区正文、配图与 alt/caption、三组快捷键），配图放在 `public/guide/` 或 `public/` 根目录；各语言的 section id、配图路径与快捷键行数必须一致，也由 `check-site.mjs` 校验。GitHub Actions 工作流 `.github/workflows/deploy.yml` 将 `dist` 发布到 GitHub Pages。Pages 应保持以 **GitHub Actions** 为发布源，并使用 `vivida.fynxlab.com` 自定义域名；不要改回仓库根目录的旧站点。`public/CNAME` 会随站点发布，Astro 的 `site` 应使用不含 `/vivida-release` 前缀的 HTTPS 自定义域名。不要提交 `dist` 或 `node_modules`。
 
 ## 发布新安装包
 

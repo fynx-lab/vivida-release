@@ -1,0 +1,150 @@
+{
+  "title": "Guía de usuario",
+  "description": "Aprende a explorar carpetas, ver y ampliar imágenes enormes, usar el mapa de fotos, editar sin destrucción, exportar y procesar imágenes por lotes y configurar Vivida.",
+  "eyebrow": "Vivida / Guía de usuario",
+  "intro": "Un recorrido práctico por la exploración, la visualización, las imágenes enormes, el mapa de fotos, la edición, la exportación y los ajustes de Vivida 0.0.8.",
+  "contents": "En esta página",
+  "sections": [
+    {
+      "id": "start",
+      "title": "Abrir carpetas e imágenes",
+      "body": [
+        "Instala Vivida para tu cuenta de usuario de Windows y ábrelo. La barra lateral izquierda muestra Lugares, las unidades de Este equipo y tus Favoritos; haz clic en una carpeta para entrar o en una imagen para abrir el visor.",
+        "Abre una carpeta o imagen desde la barra de herramientas. También puedes pasar una ruta de carpeta o imagen por línea de comandos, soltar archivos o carpetas sobre la ventana o usar los comandos opcionales del menú contextual del Explorador. Al abrir una imagen desde el Explorador se carga su carpeta para que Atrás muestre las demás imágenes."
+      ],
+      "image": "/hero.png",
+      "image_alt": "Cuadrícula de Vivida con carpetas, miniaturas, lugares y favoritos en la barra lateral",
+      "caption": "Primero carpetas y después imágenes; la barra lateral mantiene lugares y carpetas favoritas a mano."
+    },
+    {
+      "id": "grid",
+      "title": "Explorar, seleccionar y organizar",
+      "body": [
+        "Ordena por nombre, fecha de modificación o tamaño. Desplázate con la rueda o la barra; mantén Ctrl y usa la rueda para cambiar el tamaño de las miniaturas, que se recuerda. Los botones Atrás/Adelante, Alt+Left/Right y los botones laterales del ratón recorren el historial de carpetas; la estrella guarda la carpeta actual en Favoritos.",
+        "Haz clic para seleccionar, Ctrl+clic para añadir o Mayús+clic para un rango. Ctrl+C, Ctrl+X y Ctrl+V intercambian archivos con el Explorador; borrar una selección pide confirmación y envía los archivos a la Papelera. F2 renombra, Ctrl+F filtra la carpeta actual y el menú contextual ofrece Abrir, Editar, Copiar ruta, Copiar archivo, Cortar, Copiar imagen, Mostrar en el Explorador, Renombrar y Eliminar."
+      ],
+      "image": "/guide/grid-menu.png",
+      "image_alt": "Cuadrícula con el menú contextual de una imagen e iconos alineados",
+      "caption": "El menú contextual de la cuadrícula incluye edición, operaciones de archivo, copiar ruta y copiar imagen."
+    },
+    {
+      "id": "viewer",
+      "title": "Ver y recorrer imágenes",
+      "body": [
+        "Haz clic en una miniatura para abrir el visor. Amplía con la rueda alrededor del puntero, arrastra para desplazar y haz doble clic para alternar entre ajuste y 100 %; los controles de abajo a la derecha y 0/1 también ajustan o muestran píxeles reales. R o Shift+R solo gira la vista, nunca el archivo.",
+        "La barra superior cambia de imagen y abre la pantalla completa; el botón de información muestra detalles del archivo, histograma RGB, colores dominantes y datos EXIF. GIF, WebP animado, APNG y AVIF se reproducen con pausa y línea de tiempo. Las vistas previas grandes siguen los perfiles del archivo y del monitor, y las imágenes vecinas se precargan en segundo plano."
+      ],
+      "image": "/hero-2.png",
+      "image_alt": "Visor con el panel de información mostrando el histograma y los colores dominantes",
+      "caption": "Amplía, desplaza, gira la vista y lee los detalles sin cambiar el original."
+    },
+    {
+      "id": "huge",
+      "title": "Imágenes enormes y minimapa",
+      "body": [
+        "Las imágenes enormes cargan teselas nítidas de la zona visible en una caché limitada, de modo que la imagen se puede mover mientras terminan las teselas que faltan; un indicador marca las zonas aún en decodificación. Usa las teclas de zoom, la rueda o el arrastre para ver detalles.",
+        "En imágenes de más de 8192 píxeles de ancho o alto (o más de 32 megapíxeles) aparece un minimapa abajo a la izquierda. Haz clic o arrastra dentro para mover la vista; al hacer clic en modo ajustado se cambia al 100 % en esa posición. Los TIFF CMYK sin comprimir se muestrean por filas y columnas en lugar de decodificar todo el archivo."
+      ],
+      "image": "/guide/huge.webp",
+      "image_alt": "Visor al 100 % con teselas de detalle y el minimapa abajo a la izquierda",
+      "caption": "El minimapa de abajo a la izquierda mueve la vista; las teselas de detalle se cargan al ampliar."
+    },
+    {
+      "id": "map",
+      "title": "Explorar fotos por ubicación",
+      "body": [
+        "Cambia una carpeta de la cuadrícula a Mapa con el botón de la barra de herramientas. Vivida lee datos GPS solo de las fotos de la carpeta actual; las fotos cercanas se agrupan en marcadores, un marcador divisible amplía y uno indivisible muestra una vista previa. Abre una foto en el visor y vuelve al mismo mapa.",
+        "Ajustes → Mapa elige el proxy de Windows, una conexión directa o un proxy HTTP, fija la caché de teselas entre 100 y 2000 MB (300 MB por defecto) y decide cuándo un mapa oculto libera memoria. Las teselas se guardan en %LOCALAPPDATA%\\Vivida\\MapTiles; datos del mapa © OpenFreeMap / OpenMapTiles / OpenStreetMap."
+      ],
+      "image": "/map.png",
+      "image_alt": "Mapa de fotos con marcadores GPS y tarjeta de vista previa de una casa",
+      "caption": "Las fotos con GPS de la carpeta actual aparecen en el mapa; no se sube ninguna ubicación."
+    },
+    {
+      "id": "formats",
+      "title": "Formatos y códecs opcionales",
+      "body": [
+        "Vivida muestra vistas previas de PNG, JPEG, WebP, TIFF, GIF, AVIF, HEIC/HEIF, BMP, TGA, ICO, PSD y SVG. GIF animado, WebP, APNG y AVIF se reproducen en el visor con pausa, línea de tiempo y repetición.",
+        "Las DLL de complemento opcionales junto a la aplicación añaden formatos RAW habituales (DNG, ARW, NEF, RAF y otros; la compatibilidad varía según la cámara) y animaciones Lottie (.lot, .lottie). Elimina las DLL de plugins de la carpeta plugins si no las necesitas. JPEG XL no es compatible."
+      ],
+      "image": "/animate.png",
+      "image_alt": "Reproducción de una imagen animada en el visor",
+      "caption": "WebP animado, APNG y AVIF se suman a GIF con controles de línea de tiempo."
+    },
+    {
+      "id": "editor",
+      "title": "Editar imágenes sin destrucción",
+      "body": [
+        "Abre la imagen actual en el editor con el botón del lápiz o E. Cada cambio es un paso de una cadena de operaciones respaldada por una instantánea base privada, así que el archivo original queda intacto hasta que guardas. Deshaz, rehaz, salta en el panel de Historial, compara con el original o usa la comparación dividida.",
+        "Las herramientas incluyen recortar, tamaños predefinidos, girar y voltear, enderezar en ángulo libre, corrección de perspectiva, ajuste de brillo/contraste/saturación/temperatura, ocultación con mosaico/desenfoque/color sólido y anotaciones (rectángulo, elipse, flecha, resaltado, pincel libre, insignias numeradas y texto escrito directamente sobre la imagen; Intro confirma, Esc cancela). Las formas se previsualizan en directo al arrastrar, los colores salen de un selector completo y el grosor o tamaño de texto usa tres botones de puntos."
+      ],
+      "image": "/guide/editor.png",
+      "image_alt": "Editor con herramientas de anotación, insignias numeradas, texto y vista previa en directo de formas",
+      "caption": "Edita sin destrucción con la barra de herramientas, la cadena de operaciones y el historial."
+    },
+    {
+      "id": "export",
+      "title": "Guardar, exportar y recetas por lotes",
+      "body": [
+        "Guarda o exporta como PNG, JPEG, WebP, TIFF, AVIF o PDF de una página. Los ajustes de salida fijan la calidad de JPEG, WebP y AVIF, permiten quitar EXIF, GPS y miniaturas integradas y muestran un tamaño estimado antes de guardar. Los giros, volteos y recortes alineados de JPEG se guardan sin pérdida cuando es posible; si no, Vivida recodifica y te avisa.",
+        "Copia la imagen editada a resolución completa con Ctrl+Shift+C. Duplica una pestaña como variante, restaura las pestañas sin guardar al iniciar de nuevo o procesa muchas imágenes con Archivo → Receta por lotes (orientación, enderezar, luz/color y tamaño del lado largo; se escribe en una carpeta separada sin sobrescribir los originales de forma predeterminada). Las fuentes HEIC, RAW, PSD, SVG y PDF son de solo lectura y pueden exportarse a un archivo nuevo."
+      ],
+      "image": "/guide/batch.png",
+      "image_alt": "Diálogo de receta por lotes con orientación, enderezar, brillo, contraste y saturación",
+      "caption": "Las recetas por lotes aplican pasos independientes del tamaño a muchas imágenes sin sobrescribir los originales de forma predeterminada."
+    },
+    {
+      "id": "settings",
+      "title": "Ajustes e integración con el escritorio",
+      "body": [
+        "Ajustes → Idioma cambia entre English, 简体中文, 繁體中文, 日本語, 한국어, Français, Deutsch y Español. Ajustes → Asociaciones de archivos registra o elimina tipos de archivo y puede mostrar «Abrir con Vivida» y «Editar con Vivida» en el menú contextual del Explorador. Ajustes → Atajos asigna hasta tres ranuras de teclado o ratón por comando.",
+        "El botón de sol/luna cambia entre tema oscuro y claro; un editor abierto sigue el tema del visor. Ajustes → Acerca de comprueba actualizaciones (aproximadamente un minuto tras iniciar y a demanda). Las carpetas favoritas también aparecen en la lista de accesos directos de la barra de tareas cuando Windows lo admite. El instalador no está firmado, SmartScreen puede avisar; las asociaciones de archivos nunca cambian en silencio."
+      ]
+    }
+  ],
+  "shortcuts_title": "Atajos de teclado",
+  "shortcuts_intro": "Las teclas de la cuadrícula y el visor responden cuando la ventana tiene el foco. La mayoría de los comandos del editor también están en sus menús.",
+  "keys": "Teclas",
+  "action": "Acción",
+  "groups": [
+    {
+      "title": "En la cuadrícula",
+      "items": [
+        ["↑ ↓ ← → / Home / End", "Mover la selección y mostrarla en pantalla"],
+        ["Intro / doble clic", "Abrir la carpeta o imagen seleccionada"],
+        ["Retroceso", "Subir a la carpeta principal"],
+        ["F2", "Renombrar el elemento seleccionado"],
+        ["Supr", "Enviar los archivos seleccionados a la Papelera"],
+        ["Ctrl + C / X / V", "Copiar, cortar y pegar archivos con el Explorador"],
+        ["Ctrl + F", "Filtrar la carpeta actual por nombre de archivo"],
+        ["Ctrl + rueda", "Cambiar el tamaño de las miniaturas de la cuadrícula"],
+        ["Alt + ← / →", "Atrás y adelante en el historial de carpetas"]
+      ]
+    },
+    {
+      "title": "En el visor",
+      "items": [
+        ["← / → o A / D", "Imagen anterior o siguiente"],
+        ["Home / End", "Primera o última imagen"],
+        ["+ / − / 0 / 1", "Ampliar, reducir, ajustar, tamaño real"],
+        ["R / Shift + R", "Girar la vista en sentido horario o antihorario"],
+        ["E", "Abrir la imagen actual en el editor"],
+        ["F11", "Pantalla completa sin bordes (la barra se oculta sola)"],
+        ["Esc / Retroceso", "Salir de pantalla completa o volver a la cuadrícula"],
+        ["Rueda / arrastrar / doble clic", "Ampliar, desplazar o alternar entre ajuste y 100 %"]
+      ]
+    },
+    {
+      "title": "En el editor",
+      "items": [
+        ["Ctrl + O", "Abrir imágenes como pestañas"],
+        ["Ctrl + S / Ctrl + Shift + S", "Guardar / Guardar como"],
+        ["Ctrl + Z / Ctrl + Y", "Deshacer / rehacer"],
+        ["Ctrl + ← / →", "Girar a la izquierda o derecha 90°"],
+        ["Ctrl + Shift + H / V", "Voltear horizontal o verticalmente"],
+        ["Ctrl + Shift + C", "Copiar la imagen editada al portapapeles"],
+        ["0 / 1", "Ajustar / tamaño real en el lienzo del editor"]
+      ]
+    }
+  ]
+}
