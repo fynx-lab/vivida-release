@@ -1,0 +1,114 @@
+{
+  "title": "Novedades",
+  "description": "Funciones nuevas y correcciones de cada versión de Vivida, de 0.0.1 a 0.0.8.",
+  "eyebrow": "Vivida / Novedades",
+  "intro": "Todas las versiones publicadas de Vivida, con lo añadido y lo corregido.",
+  "latest": "Última versión",
+  "added": "Funciones nuevas",
+  "fixed": "Correcciones",
+  "versions": [
+    {
+      "version": "0.0.8",
+      "date": "2026-12-29",
+      "added": [
+        "**Editor no destructivo completo:** recortar, cambiar tamaño, girar y voltear, enderezar en ángulo libre, corregir perspectiva, ajustar brillo/contraste/saturación/temperatura, calidad de salida y estimación de tamaño. Incluye historial, deshacer/rehacer, comparar con el original y comparación dividida; guardar, exportar y copiar reconstruyen el resultado desde el original a resolución completa.",
+        "**Anotaciones y ocultación privada:** rectángulos, elipses, flechas, resaltados, pincel libre, insignias numeradas y texto escrito directamente sobre la imagen (Intro confirma, Esc cancela; la ventana de candidatos de los métodos de entrada chinos sigue al cursor). Las formas se previsualizan en directo al arrastrar, los colores salen de un selector completo y el grosor o tamaño de texto usa tres botones de puntos. Mosaico, desenfoque y rectángulos opacos cubren zonas sensibles.",
+        "**Más formas de terminar y reutilizar ediciones:** exportar a PDF de una página, copiar al portapapeles a resolución completa, guardar giros/volteos/recortes alineados de JPEG sin pérdida, duplicar una pestaña como variante, restaurar la sesión de edición anterior y recetas por lotes reutilizables.",
+        "**Carga mucho más rápida de imágenes enormes:** los TIFF CMYK sin comprimir se muestrean solo en las filas y columnas necesarias. Un rollo de 138174 × 4205 y 2,3 GB carga en unos 30 ms en lugar de unos 28 segundos, y el visor lee las dimensiones reales del TIFF aunque Windows WIC no pueda abrir el archivo.",
+        "**Minimapa para imágenes enormes:** las imágenes de más de 8192 píxeles de ancho o alto (o más de 32 megapíxeles) muestran abajo a la izquierda del visor un mapa general arrastrable. Al hacer clic en modo ajustado se cambia al 100 % en esa posición.",
+        "**Visor e integración con el escritorio:** abrir una imagen desde el Explorador o la línea de comandos carga su carpeta, los menús contextuales tienen iconos completos y alineados, se pueden soltar archivos o carpetas sobre el visor, el editor sigue en directo el tema del visor, y en Ajustes hay comandos opcionales del Explorador y una lista de accesos directos de la barra de tareas."
+      ],
+      "fixed": [
+        "Corregido el fallo de la ocultación con mosaico y desenfoque cuando el rectángulo no estaba alineado con el tamaño de bloque.",
+        "Corregido el zoom de TIFF enormes que solo mostraba la vista previa de baja resolución porque Windows WIC no daba el tamaño nativo.",
+        "Corregido el bloqueo de las vistas previas AVIF durante el análisis de metadatos EXIF.",
+        "Corregida la lentitud de las vistas previas tras muchos pasos de edición: la cadena de operaciones se reproduce ahora sobre una miniatura base.",
+        "Corregida la ventana de candidatos de los métodos de entrada chinos que no seguía el texto, las herramientas de ocultación y anotación activas a la vez y el sentido de giro del visor."
+      ]
+    },
+    {
+      "version": "0.0.7",
+      "date": "2026-12-24",
+      "added": [
+        "**Editor independiente con varias pestañas:** recorta, gira, voltea y cambia el tamaño de las imágenes en su propia ventana.",
+        "Guarda o exporta las imágenes editadas como PNG, JPEG, WebP, TIFF o AVIF; el navegador actualiza la imagen al guardar."
+      ],
+      "fixed": [
+        "Corregido el cierre del editor con pestañas sin guardar para que pregunte antes de descartar cambios.",
+        "Corregidas las sesiones de instantáneas del editor que quedaban tras un fallo.",
+        "Corregidos los diálogos nativos de guardado que no añadían la extensión PNG."
+      ]
+    },
+    {
+      "version": "0.0.6",
+      "date": "2026-12-04",
+      "added": [
+        "**Navegación más fluida en imágenes enormes:** las teselas nítidas se guardan en una caché limitada y las teselas cercanas que faltan se cargan juntas en segundo plano.",
+        "**Más imágenes animadas:** reproducción de WebP animado, APNG y AVIF junto a GIF, con pausa, línea de tiempo y repetición.",
+        "**Códecs RAW y Lottie incluidos:** DLL de complemento extraíbles añaden vistas previas de formatos RAW habituales (DNG, ARW, NEF, RAF) y animaciones Lottie (.lot, .lottie).",
+        "**Avisos de copia más claros y asociaciones según códecs:** un aviso de copiar/pegar que se puede cerrar, y las asociaciones de archivos siguen los formatos anunciados por los complementos instalados."
+      ],
+      "fixed": [
+        "Corregido que las listas de asociaciones de archivos perdieran formatos registrados por un complemento de códec al quitarlo."
+      ]
+    },
+    {
+      "version": "0.0.5",
+      "date": "2026-12-02",
+      "added": [
+        "**Selección múltiple y portapapeles de archivos:** selecciona varias imágenes y cópialas, córtalas, pégalas o bórralas con el Explorador; al borrar varias van a la Papelera tras confirmar.",
+        "**Historial de carpetas:** retrocede y avanza por las carpetas abiertas con botones, Alt+Left/Right o botones laterales del ratón, restaurando la posición de desplazamiento.",
+        "**Filtro por nombre y atajos personalizables:** filtra la carpeta actual con Ctrl+F y edita atajos de teclado y ratón en Ajustes.",
+        "**Vista previa de fotos grandes con gestión de color:** sigue el perfil incrustado en el archivo y luego el del monitor actual."
+      ],
+      "fixed": [
+        "Corregido que fotos enormes, incluidos TIFF LZW anchos, decodificaran la imagen completa; ahora solo se decodifica el área visible."
+      ]
+    },
+    {
+      "version": "0.0.4",
+      "date": "2026-11-28",
+      "added": [
+        "Miniaturas y vistas previas de ICO, PSD y SVG, con asociaciones de archivos de Windows opcionales.",
+        "Las vistas previas de mayor resolución se decodifican en segundo plano para todos los formatos mientras la imagen actual sigue siendo interactiva.",
+        "Mapa de fotos acelerado por hardware de forma predeterminada, liberación de memoria del mapa configurable en Ajustes y páginas de Ajustes desplazables."
+      ],
+      "fixed": [
+        "Corregida la validación débil de las URL de descarga espejo en los manifiestos de actualización."
+      ]
+    },
+    {
+      "version": "0.0.3",
+      "date": "2026-11-27",
+      "added": [
+        "**Mapa de fotos:** marcadores GPS solo de las fotos de la carpeta actual, agrupación de marcadores cercanos, vistas previas y apertura en el visor existente.",
+        "Caché limitada de teselas (100–2000 MB, 300 MB por defecto), conexión directa o mediante proxy y reintento al fallar; instalador reemitido con acceso directo de escritorio y opción de iniciar al terminar, y comprobación de actualizaciones mediante vivida.fynxlab.com."
+      ],
+      "fixed": [
+        "Corregidas las vistas previas JPEG que usaban miniaturas incrustadas demasiado pequeñas o caché obsoleta.",
+        "Corregida la comprobación de actualizaciones que dependía de la API REST de GitHub y sufría su límite de velocidad por IP compartida."
+      ]
+    },
+    {
+      "version": "0.0.2",
+      "date": "2026-11-25",
+      "added": [
+        "Nuevo dibujo de carpeta; Ctrl + rueda cambia el tamaño de las miniaturas y recuerda el tamaño elegido.",
+        "Las flechas mueven la selección en la cuadrícula e Inicio/Fin van al primer o último elemento.",
+        "Navegación en el visor con Izquierda/Derecha o A/D, Inicio/Fin, pantalla completa sin bordes con F11 y barra que se oculta sola, y precarga de la imagen anterior y siguiente.",
+        "R o Shift+R gira solo la vista actual 90° con animación; el giro no se escribe en el archivo."
+      ],
+      "fixed": []
+    },
+    {
+      "version": "0.0.1",
+      "date": "2026-11-24",
+      "added": [
+        "Primer instalador de Windows x64 por usuario para el visor de imágenes Vivida, con bibliotecas en tiempo de ejecución, compatibilidad HEIC de ImageMagick y archivos de licencia.",
+        "Exploración en cuadrícula con miniaturas, ocho idiomas de interfaz, Ajustes y asociaciones de archivos, y comprobación de actualizaciones con notas de versión.",
+        "Nuevo icono de la aplicación y mejoras de velocidad de exploración y vistas previas (instalador reemitido)."
+      ],
+      "fixed": []
+    }
+  ]
+}

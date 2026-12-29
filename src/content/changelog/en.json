@@ -1,0 +1,114 @@
+{
+  "title": "Changelog",
+  "description": "New features and bug fixes in every Vivida release, from 0.0.1 to 0.0.8.",
+  "eyebrow": "Vivida / Changelog",
+  "intro": "Every published version of Vivida, with what was added and what was fixed.",
+  "latest": "Latest",
+  "added": "New features",
+  "fixed": "Fixes",
+  "versions": [
+    {
+      "version": "0.0.8",
+      "date": "2026-12-29",
+      "added": [
+        "**Complete non-destructive editor:** crop, resize, rotate and flip, arbitrary-angle straightening, perspective correction, brightness/contrast/saturation/temperature adjustment, output quality settings and a size estimate. History, undo/redo, compare original and split compare are included; saving, exporting and copying rebuild the result from the original at full resolution.",
+        "**Annotations and privacy redaction:** rectangles, ellipses, arrows, highlights, freehand brush strokes, numbered badges and text typed directly on the picture (Enter confirms, Esc cancels; the Chinese input method candidate window follows the caret). Shapes preview live while dragging, colors come from a full color picker, and width or text size uses three dot buttons. Mosaic, blur and solid-color rectangles cover sensitive areas.",
+        "**More ways to finish and reuse edits:** single-page PDF export, full-resolution copy to the clipboard, lossless JPEG rotation, flip and aligned crop, duplicate tab as a variant, restore the previous editing session, and reusable batch recipes.",
+        "**Much faster huge-image loading:** uncompressed CMYK TIFFs are sampled from only the needed rows and columns. A 138174 × 4205, 2.3 GB scroll loads in about 30 ms instead of about 28 seconds, and the viewer reads real TIFF dimensions even when Windows WIC cannot open the file.",
+        "**Minimap for huge images:** pictures wider or taller than 8192 pixels (or over 32 megapixels) show a draggable overview in the bottom-left corner of the viewer. Clicking while fitted switches to 100% at that position.",
+        "**Viewer and desktop integration:** opening a picture from Explorer or the command line loads its folder, context menus have complete aligned icons, files or folders can be dropped onto the viewer, the editor follows the viewer theme live, and optional Explorer verbs and a taskbar jump list are available in Settings."
+      ],
+      "fixed": [
+        "Fixed mosaic and blur redaction failing when a rectangle was not aligned to the mosaic block size.",
+        "Fixed huge TIFF zoom showing only the low-resolution preview because Windows WIC could not provide the native pixel size.",
+        "Fixed AVIF previews hanging in EXIF metadata scanning.",
+        "Fixed slow editor previews after many edit steps by replaying the operation chain on a thumbnail base.",
+        "Fixed the Chinese input method candidate window not following text on the picture, redaction and annotation tools staying active together, and the viewer rotation direction."
+      ]
+    },
+    {
+      "version": "0.0.7",
+      "date": "2026-12-24",
+      "added": [
+        "**Separate multi-tab editor:** crop, rotate, flip and resize pictures in their own window.",
+        "Save or export edited pictures as PNG, JPEG, WebP, TIFF or AVIF; the browser refreshes the picture after saving."
+      ],
+      "fixed": [
+        "Fixed closing the editor with unsaved tabs so it asks before discarding changes.",
+        "Fixed stale editor snapshot sessions left behind after a crash.",
+        "Fixed native save dialogs not appending the PNG extension."
+      ]
+    },
+    {
+      "version": "0.0.6",
+      "date": "2026-12-04",
+      "added": [
+        "**Smoother navigation in very large images:** sharp tiles are kept in a bounded cache and nearby missing tiles load together in the background.",
+        "**More animated images:** animated WebP, APNG and AVIF playback alongside GIF, with pause, timeline scrubbing and looping.",
+        "**Bundled RAW and Lottie codecs:** removable plugin DLLs add previews for common camera RAW formats (DNG, ARW, NEF, RAF) and Lottie animations (.lot, .lottie).",
+        "**Clearer copy feedback and codec-aware associations:** a dismissible copy/paste banner, and file associations follow the formats advertised by installed plugins."
+      ],
+      "fixed": [
+        "Fixed file-association lists dropping formats registered by a codec plugin after that plugin was removed."
+      ]
+    },
+    {
+      "version": "0.0.5",
+      "date": "2026-12-02",
+      "added": [
+        "**Multi-select and file clipboard:** select multiple pictures and copy, cut, paste or delete them with File Explorer; deleting a selection sends it to the Recycle Bin after confirmation.",
+        "**Folder history:** go back and forward through opened folders with toolbar buttons, Alt+Left/Right or mouse side buttons, restoring the previous scroll position.",
+        "**File-name filter and customizable shortcuts:** narrow the current folder with Ctrl+F, and edit keyboard and mouse shortcuts in Settings.",
+        "**Color-managed large-photo preview:** previews follow the profile stored in the file, then the current monitor."
+      ],
+      "fixed": [
+        "Fixed very large photos, including wide LZW TIFF files, decoding the whole image at once; only the area on screen is decoded now."
+      ]
+    },
+    {
+      "version": "0.0.4",
+      "date": "2026-11-28",
+      "added": [
+        "ICO, PSD and SVG thumbnails and previews, with optional Windows file associations.",
+        "Higher-resolution previews decode in the background for all formats while the current picture stays interactive.",
+        "Hardware-accelerated photo map by default, configurable map memory release in Settings, and scrollable Settings pages."
+      ],
+      "fixed": [
+        "Fixed weak validation of mirror download URLs in update manifests."
+      ]
+    },
+    {
+      "version": "0.0.3",
+      "date": "2026-11-27",
+      "added": [
+        "**Photo map:** GPS markers from photos in the current folder only, clustered markers, previews, and opening photos in the existing viewer.",
+        "Bounded map tile cache (100–2000 MB, 300 MB by default), proxy or direct connection options, retry on failure, plus a reissued installer with desktop shortcut and Launch Vivida options and update checks via vivida.fynxlab.com."
+      ],
+      "fixed": [
+        "Fixed JPEG previews using undersized embedded thumbnails or stale cache entries.",
+        "Fixed update checks relying on the GitHub REST API and hitting its shared-IP rate limit."
+      ]
+    },
+    {
+      "version": "0.0.2",
+      "date": "2026-11-25",
+      "added": [
+        "New folder artwork; hold Ctrl and scroll to resize grid thumbnails, with the chosen size remembered.",
+        "Arrow keys move the grid selection, and Home/End jump to the first or last item.",
+        "Viewer navigation with Left/Right or A/D, Home/End, borderless fullscreen with F11 and an auto-hiding toolbar, plus previous/next image prefetching.",
+        "Press R or Shift+R to rotate the current view 90° with an animation; rotation changes only the display."
+      ],
+      "fixed": []
+    },
+    {
+      "version": "0.0.1",
+      "date": "2026-11-24",
+      "added": [
+        "First Windows x64 per-user installer for the Vivida image browser, including runtime libraries, ImageMagick HEIC support and license files.",
+        "Grid browsing with thumbnails, eight interface languages, Settings and file-association controls, and in-app update checks with release notes.",
+        "New application icon and faster browsing and preview improvements (reissued installer)."
+      ],
+      "fixed": []
+    }
+  ]
+}

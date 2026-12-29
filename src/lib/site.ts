@@ -29,7 +29,7 @@ export const documents: Record<Locale, typeof docsEn> = {
   en: docsEn, 'zh-CN': docsZhCN, 'zh-TW': docsZhTW,
   ja: docsJa, ko: docsKo, fr: docsFr, de: docsDe, es: docsEs,
 };
-export type PageKind = 'home' | 'guide' | 'privacy';
+export type PageKind = 'home' | 'guide' | 'privacy' | 'changelog';
 
 // Mirror metadata is injected only after both public installers have been verified.
 // Leave all three unset to keep the existing GitHub-only manifest.

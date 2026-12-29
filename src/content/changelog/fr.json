@@ -1,0 +1,114 @@
+{
+  "title": "Nouveautés",
+  "description": "Nouvelles fonctionnalités et corrections de chaque version de Vivida, de 0.0.1 à 0.0.8.",
+  "eyebrow": "Vivida / Nouveautés",
+  "intro": "Toutes les versions publiées de Vivida, avec les ajouts et les corrections.",
+  "latest": "Dernière version",
+  "added": "Nouveautés",
+  "fixed": "Corrections",
+  "versions": [
+    {
+      "version": "0.0.8",
+      "date": "2026-12-29",
+      "added": [
+        "**Éditeur non destructif complet :** recadrage, redimensionnement, rotation et miroir, redressement à angle libre, correction de perspective, réglages de luminosité/contraste/saturation/température, qualité de sortie et estimation de taille. L'historique, annuler/rétablir, la comparaison avec l'original et la comparaison côte à côte sont inclus ; l'enregistrement, l'export et la copie recalculent le résultat depuis l'original en pleine résolution.",
+        "**Annotations et masquage privé :** rectangles, ellipses, flèches, surlignages, pinceau libre, pastilles numérotées et texte saisi directement sur l'image (Entrée valide, Échap annule ; la fenêtre de candidats des méthodes de saisie chinoises suit le curseur). Les formes s'affichent en direct pendant le glissement, les couleurs viennent d'un sélecteur complet et l'épaisseur ou la taille du texte se choisit avec trois boutons en points. Mosaïque, flou et rectangles opaques masquent les zones sensibles.",
+        "**D'autres façons de terminer et réutiliser les modifications :** export PDF d'une page, copie dans le presse-papiers en pleine résolution, rotation/miroir/recadrage aligné JPEG sans perte, duplication d'un onglet en variante, restauration de la session d'édition précédente et recettes par lots réutilisables.",
+        "**Chargement bien plus rapide des images géantes :** les TIFF CMJN non compressés ne sont échantillonnés que sur les lignes et colonnes nécessaires. Un rouleau de 138174 × 4205 et 2,3 Go se charge en environ 30 ms au lieu d'environ 28 secondes, et la visionneuse lit les vraies dimensions TIFF même lorsque Windows WIC ne peut pas ouvrir le fichier.",
+        "**Mini-carte pour les images géantes :** les images de plus de 8192 pixels de large ou de haut (ou de plus de 32 mégapixels) affichent en bas à gauche de la visionneuse une vue d'ensemble déplaçable. Un clic en mode ajusté passe à 100 % à cet endroit.",
+        "**Visionneuse et intégration au bureau :** ouvrir une image depuis l'Explorateur ou la ligne de commande charge son dossier, les menus contextuels ont des icônes complètes et alignées, les fichiers et dossiers peuvent être déposés sur la visionneuse, l'éditeur suit le thème de la visionneuse en direct, et des commandes Explorateur et une liste de raccourcis de la barre des tâches sont disponibles dans les paramètres."
+      ],
+      "fixed": [
+        "Correction de l'échec du masquage par mosaïque et flou lorsque le rectangle n'était pas aligné sur la taille des blocs.",
+        "Correction du zoom des TIFF géants qui n'affichait que l'aperçu basse résolution lorsque Windows WIC ne fournissait pas la taille native.",
+        "Correction du blocage de l'aperçu AVIF pendant l'analyse des métadonnées EXIF.",
+        "Correction de la lenteur des aperçus après de nombreuses modifications : la chaîne d'opérations est maintenant rejouée sur une base réduite.",
+        "Correction de la fenêtre de candidats des méthodes de saisie chinoises qui ne suivait pas le texte, des outils de masquage et d'annotation actifs ensemble, et du sens de rotation de la visionneuse."
+      ]
+    },
+    {
+      "version": "0.0.7",
+      "date": "2026-12-24",
+      "added": [
+        "**Éditeur séparé à onglets multiples :** recadrer, pivoter, retourner et redimensionner les images dans leur propre fenêtre.",
+        "Enregistrer ou exporter les images modifiées en PNG, JPEG, WebP, TIFF ou AVIF ; le navigateur actualise l'image après l'enregistrement."
+      ],
+      "fixed": [
+        "Correction de la fermeture de l'éditeur avec des onglets non enregistrés : il demande maintenant confirmation avant d'abandonner les modifications.",
+        "Correction des sessions d'instantanés d'éditeur restées après un plantage.",
+        "Correction des boîtes de dialogue d'enregistrement natives qui n'ajoutaient pas l'extension PNG."
+      ]
+    },
+    {
+      "version": "0.0.6",
+      "date": "2026-12-04",
+      "added": [
+        "**Navigation plus fluide dans les très grandes images :** les tuiles nettes sont conservées dans un cache limité et les tuiles manquantes voisines se chargent ensemble en arrière-plan.",
+        "**Plus d'images animées :** lecture des WebP animés, APNG et AVIF en plus des GIF, avec pause, déplacement dans la chronologie et lecture en boucle.",
+        "**Codecs RAW et Lottie intégrés :** des DLL enfichables amovibles ajoutent l'aperçu des formats RAW courants (DNG, ARW, NEF, RAF) et des animations Lottie (.lot, .lottie).",
+        "**Retour de copie plus clair et associations selon les codecs :** bandeau copier/coller refermable, et les associations de fichiers suivent les formats annoncés par les plugins installés."
+      ],
+      "fixed": [
+        "Correction des listes d'associations de fichiers qui perdaient les formats enregistrés par un plugin de codec après sa suppression."
+      ]
+    },
+    {
+      "version": "0.0.5",
+      "date": "2026-12-02",
+      "added": [
+        "**Sélection multiple et presse-papiers de fichiers :** sélectionnez plusieurs images pour les copier, couper, coller ou supprimer avec l'Explorateur ; la suppression multiple passe par la corbeille après confirmation.",
+        "**Historique des dossiers :** revenez en arrière et en avant dans les dossiers ouverts avec les boutons, Alt+Left/Right ou les boutons latéraux de la souris, en restaurant la position de défilement.",
+        "**Filtre par nom de fichier et raccourcis personnalisables :** filtrez le dossier actuel avec Ctrl+F et modifiez les raccourcis clavier et souris dans les paramètres.",
+        "**Aperçu des grandes photos avec gestion des couleurs :** l'aperçu suit le profil intégré au fichier, puis celui de l'écran actuel."
+      ],
+      "fixed": [
+        "Correction du décodage complet des très grandes photos, y compris les TIFF LZW larges : seule la zone affichée est maintenant décodée."
+      ]
+    },
+    {
+      "version": "0.0.4",
+      "date": "2026-11-28",
+      "added": [
+        "Vignettes et aperçus ICO, PSD et SVG, avec associations de fichiers Windows facultatives.",
+        "Les aperçus haute résolution se décodent en arrière-plan pour tous les formats pendant que l'image actuelle reste utilisable.",
+        "Carte photo accélérée par le matériel par défaut, libération de la mémoire de la carte configurable dans les paramètres, et pages de paramètres défilantes."
+      ],
+      "fixed": [
+        "Correction de la validation trop faible des URL de téléchargement miroir dans les manifestes de mise à jour."
+      ]
+    },
+    {
+      "version": "0.0.3",
+      "date": "2026-11-27",
+      "added": [
+        "**Carte photo :** marqueurs GPS uniquement pour les photos du dossier actuel, regroupement des marqueurs proches, aperçus et ouverture dans la visionneuse existante.",
+        "Cache de tuiles cartographiques limité (100 à 2000 Mo, 300 Mo par défaut), choix proxy ou connexion directe, nouvelle tentative en cas d'échec, et installateur réémis avec raccourci bureau et option de lancement à la fin ; les mises à jour passent par le manifeste vivida.fynxlab.com."
+      ],
+      "fixed": [
+        "Correction des aperçus JPEG utilisant des vignettes intégrées trop petites ou des cache obsolètes.",
+        "Correction de la vérification des mises à jour dépendant de l'API REST GitHub et subissant sa limite de débit par IP partagée."
+      ]
+    },
+    {
+      "version": "0.0.2",
+      "date": "2026-11-25",
+      "added": [
+        "Nouvelle illustration de dossier ; Ctrl + molette redimensionne les vignettes de la grille et mémorise la taille choisie.",
+        "Les flèches déplacent la sélection dans la grille et Home/End vont au premier ou dernier élément.",
+        "Navigation dans la visionneuse avec Gauche/Droite ou A/D, Home/End, plein écran sans bordure avec F11 et barre d'outils masquée automatiquement, et préchargement des images précédente/suivante.",
+        "R ou Shift+R fait pivoter uniquement l'affichage de 90° avec une animation ; la rotation ne modifie jamais le fichier."
+      ],
+      "fixed": []
+    },
+    {
+      "version": "0.0.1",
+      "date": "2026-11-24",
+      "added": [
+        "Premier installateur Windows x64 par utilisateur pour le navigateur d'images Vivida, avec bibliothèques d'exécution, prise en charge HEIC par ImageMagick et fichiers de licence.",
+        "Navigation en grille avec vignettes, huit langues d'interface, réglages et associations de fichiers, et vérification des mises à jour dans l'application avec notes de version.",
+        "Nouvelle icône d'application et navigation et aperçus plus rapides (installateur réémis)."
+      ],
+      "fixed": []
+    }
+  ]
+}

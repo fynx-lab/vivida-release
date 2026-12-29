@@ -1,10 +1,10 @@
 # Vivida 网站维护
 
-本仓库包含 Vivida 的公开落地页、使用说明、隐私与用户协议草稿、更新清单以及 Windows 安装包的 GitHub Releases 和 Issues 入口；应用源码位于另一个私有仓库。
+本仓库包含 Vivida 的公开落地页、使用说明、更新日志、隐私与用户协议草稿、更新清单以及 Windows 安装包的 GitHub Releases 和 Issues 入口；应用源码位于另一个私有仓库。
 
 ## 本地开发
 
-网站使用 Astro 和 Node.js 24。英文页面位于 `https://vivida.fynxlab.com/`，其他七种语言位于对应的 `/<locale>/` 路径；使用说明和隐私页面也各有独立的本地化地址。旧的 `fynx-lab.github.io/vivida-release/` 地址会重定向到自定义域名，不是第二个独立站点。
+网站使用 Astro 和 Node.js 24。英文页面位于 `https://vivida.fynxlab.com/`，其他七种语言位于对应的 `/<locale>/` 路径；使用说明、更新日志和隐私页面也各有独立的本地化地址（如 `/changelog/`、`/zh-CN/changelog/`）。旧的 `fynx-lab.github.io/vivida-release/` 地址会重定向到自定义域名，不是第二个独立站点。
 
 ```sh
 npm ci
@@ -12,7 +12,7 @@ npm run build
 npm run preview
 ```
 
-`npm run build` 校验八种语言、全部 24 个静态页面、链接、元数据、站点地图和镜像下载行为。GitHub Actions 工作流 `.github/workflows/deploy.yml` 将 `dist` 发布到 GitHub Pages。Pages 应保持以 **GitHub Actions** 为发布源，并使用 `vivida.fynxlab.com` 自定义域名；不要改回仓库根目录的旧站点。`public/CNAME` 会随站点发布，Astro 的 `site` 应使用不含 `/vivida-release` 前缀的 HTTPS 自定义域名。不要提交 `dist` 或 `node_modules`。
+`npm run build` 校验八种语言、全部 32 个静态页面、链接、元数据、站点地图和镜像下载行为。更新日志的内容位于 `src/content/changelog/<locale>.json`（每个语言独立一份，按版本从新到旧列出 `added` 和 `fixed`）；新增版本时同步更新所有语言并保持版本列表一致，`scripts/check-site.mjs` 会校验。GitHub Actions 工作流 `.github/workflows/deploy.yml` 将 `dist` 发布到 GitHub Pages。Pages 应保持以 **GitHub Actions** 为发布源，并使用 `vivida.fynxlab.com` 自定义域名；不要改回仓库根目录的旧站点。`public/CNAME` 会随站点发布，Astro 的 `site` 应使用不含 `/vivida-release` 前缀的 HTTPS 自定义域名。不要提交 `dist` 或 `node_modules`。
 
 ## 发布新安装包
 

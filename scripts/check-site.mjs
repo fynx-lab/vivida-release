@@ -2,7 +2,7 @@ import { readFileSync, existsSync } from 'node:fs';
 
 const root = new URL('../dist/', import.meta.url);
 const locales = ['en', 'zh-CN', 'zh-TW', 'ja', 'ko', 'fr', 'de', 'es'];
-const pages = ['home', 'guide', 'privacy'];
+const pages = ['home', 'guide', 'privacy', 'changelog'];
 const origin = 'https://vivida.fynxlab.com/';
 const release = 'https://github.com/fynx-lab/vivida-release/releases/download/v0.0.8/vivida-0.0.8-windows-x64-setup.exe';
 const gitee = 'https://gitee.com/z4none/vivida-release/releases/download/v0.0.8/vivida-0.0.8-windows-x64-setup.exe';
@@ -11,6 +11,23 @@ const expected = (locale, page) => origin + route(locale, page);
 const local = (locale, page) => '/' + route(locale, page);
 const out = (file) => new URL(file, root);
 const assert = (condition, detail) => { if (!condition) throw new Error(detail); };
+
+// Every locale has its own changelog content and must list the same versions.
+const changelogOrders = new Set();
+for (const locale of locales) {
+  const content = JSON.parse(readFileSync(new URL(`../src/content/changelog/${locale}.json`, import.meta.url), 'utf8'));
+  for (const key of ['title', 'description', 'eyebrow', 'intro', 'latest', 'added', 'fixed'])
+    assert(typeof content[key] === 'string' && content[key].trim(), `changelog ${locale}: ${key}`);
+  assert(Array.isArray(content.versions) && content.versions.length > 0, `changelog ${locale}: versions`);
+  for (const entry of content.versions) {
+    assert(/^\d+\.\d+\.\d+$/.test(entry.version), `changelog ${locale}: version format`);
+    assert(/^\d{4}-\d{2}-\d{2}$/.test(entry.date), `changelog ${locale}: date ${entry.version}`);
+    assert(Array.isArray(entry.added) && entry.added.length > 0 && entry.added.every((x) => typeof x === 'string' && x.trim()), `changelog ${locale}: added ${entry.version}`);
+    assert(Array.isArray(entry.fixed) && entry.fixed.every((x) => typeof x === 'string' && x.trim()), `changelog ${locale}: fixed ${entry.version}`);
+  }
+  changelogOrders.add(content.versions.map((entry) => entry.version).join(','));
+}
+assert(changelogOrders.size === 1, 'changelog: all locales must list the same versions');
 
 for (const locale of locales) for (const page of pages) {
   const id = `${locale}/${page}`;
@@ -31,6 +48,9 @@ for (const locale of locales) for (const page of pages) {
   assert(html.includes(`href="${local(locale, 'privacy')}"`), `${id}: policy link`);
   const feedback = JSON.parse(readFileSync(new URL(`../src/i18n/${locale}.json`, import.meta.url), 'utf8')).footer_issues;
   assert(html.includes(`class="nav-link feedback-link" href="https://github.com/fynx-lab/vivida-release/issues">${feedback}</a>`), `${id}: localized feedback link in top navigation`);
+  const docs = JSON.parse(readFileSync(new URL(`../src/i18n/docs/${locale}.json`, import.meta.url), 'utf8'));
+  assert(html.includes(`class="nav-link changelog-link" href="${local(locale, 'changelog')}"`), `${id}: changelog top navigation link`);
+  assert(html.includes(`<a href="${local(locale, 'changelog')}">${docs.nav_changelog}</a>`), `${id}: changelog footer link`);
   assert(html.includes('https://github.com/fynx-lab/vivida-release/issues'), `${id}: issue link`);
   assert(html.includes('https://github.com/fynx-lab/vivida-release/releases/latest'), `${id}: release link`);
   if (page === 'home') {
@@ -67,9 +87,18 @@ for (const locale of locales) for (const page of pages) {
     if (page === 'guide') {
       for (const section of ['favorites', 'grid', 'viewer', 'map', 'shortcuts']) assert(html.includes(`id="${section}"`), `${id}: guide ${section}`);
       assert(html.includes('Ctrl + C') && html.includes('Shift + R'), `${id}: shortcuts`);
-    } else {
+    } else if (page === 'privacy') {
       for (const section of ['privacy', 'local', 'updates', 'website', 'terms', 'changes']) assert(html.includes(`id="${section}"`), `${id}: policy ${section}`);
       assert(html.includes('vivida.fynxlab.com') && html.includes('state.txt') && !html.includes('api.github.com'), `${id}: privacy facts`);
+    } else if (page === 'changelog') {
+      const content = JSON.parse(readFileSync(new URL(`../src/content/changelog/${locale}.json`, import.meta.url), 'utf8'));
+      assert(html.includes('class="changelog-list"'), `${id}: changelog list`);
+      assert(html.includes(`<h1>${content.title}</h1>`), `${id}: localized changelog title`);
+      assert(html.includes(`<span class="release-badge">${content.latest}</span>`), `${id}: latest version badge`);
+      assert(html.includes(`>${content.added}</h3>`), `${id}: changelog added heading`);
+      if (content.versions.some((entry) => entry.fixed.length > 0))
+        assert(html.includes(`>${content.fixed}</h3>`), `${id}: changelog fixed heading`);
+      for (const entry of content.versions) assert(html.includes(`id="v${entry.version}"`), `${id}: release ${entry.version}`);
     }
   }
   for (const match of html.matchAll(/(?:src|href)="(\/(?:_astro\/[^"?#]+|hero(?:-2)?\.png|huge\.png|animate\.png|map\.png|icon\.png|favicon\.ico))"/g)) {

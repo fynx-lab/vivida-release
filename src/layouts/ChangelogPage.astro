@@ -1,0 +1,42 @@
+---
+import SiteFrame from './SiteFrame.astro';
+import { changelogs } from '../lib/changelog';
+import type { Locale } from '../lib/site';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const c = changelogs[locale];
+const escapeHtml = (text: string) => text
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;');
+const formatItem = (text: string) => escapeHtml(text)
+  .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+---
+<SiteFrame locale={locale} page="changelog" title={`${c.title} — Vivida`} description={c.description}>
+  <main class="document-page wrap">
+    <header class="document-hero">
+      <p class="eyebrow">{c.eyebrow}</p>
+      <h1>{c.title}</h1>
+      <p>{c.intro}</p>
+    </header>
+    <div class="changelog-list">
+      {c.versions.map((entry, index) => <article class="release" id={`v${entry.version}`}>
+        <header class="release-head">
+          <h2>v{entry.version}</h2>
+          {index === 0 && <span class="release-badge">{c.latest}</span>}
+          <time class="release-date" datetime={entry.date}>{entry.date}</time>
+        </header>
+        {entry.added.length > 0 && <section class="release-section release-added">
+          <h3>{c.added}</h3>
+          <ul>{entry.added.map((item) => <li set:html={formatItem(item)} />)}</ul>
+        </section>}
+        {entry.fixed.length > 0 && <section class="release-section release-fixed">
+          <h3>{c.fixed}</h3>
+          <ul>{entry.fixed.map((item) => <li set:html={formatItem(item)} />)}</ul>
+        </section>}
+      </article>)}
+    </div>
+  </main>
+</SiteFrame>

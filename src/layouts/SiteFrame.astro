@@ -41,6 +41,7 @@ const sharingImage = new URL(asset(page === 'home' ? 'hero.png' : 'icon.png'), A
         <nav class="nav-actions">
           <a class="nav-link features-link" href={`${localePath(locale)}#features`}>{t.nav_features}</a>
           <a class="nav-link" href={localePath(locale, 'guide')} aria-current={page === 'guide' ? 'page' : undefined}>{d.nav_guide}</a>
+          <a class="nav-link changelog-link" href={localePath(locale, 'changelog')} aria-current={page === 'changelog' ? 'page' : undefined}>{d.nav_changelog}</a>
           <a class="nav-link releases-link" href={release.latest}>{t.nav_release}</a>
           <a class="nav-link feedback-link" href={release.issues}>{t.footer_issues}</a>
           <details class="language-menu">
@@ -57,7 +58,7 @@ const sharingImage = new URL(asset(page === 'home' ? 'hero.png' : 'icon.png'), A
       </header>
       <slot />
       <footer class="site-footer wrap">
-        <div class="footer-top"><span class="footer-brand">Vivida<span class="brand-dot">.</span></span><div class="footer-links"><a href={localePath(locale, 'guide')}>{d.nav_guide}</a><a href={localePath(locale, 'privacy')}>{d.nav_policy}</a><a href={release.latest}>{t.footer_release}</a><a href={release.issues}>{t.footer_issues}</a></div></div>
+        <div class="footer-top"><span class="footer-brand">Vivida<span class="brand-dot">.</span></span><div class="footer-links"><a href={localePath(locale, 'guide')}>{d.nav_guide}</a><a href={localePath(locale, 'changelog')}>{d.nav_changelog}</a><a href={localePath(locale, 'privacy')}>{d.nav_policy}</a><a href={release.latest}>{t.footer_release}</a><a href={release.issues}>{t.footer_issues}</a></div></div>
         <p class="footer-note">{t.footer_note}</p>
       </footer>
     </div>

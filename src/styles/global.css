@@ -111,6 +111,21 @@ html:lang(de) .document-hero h1 { font-size: clamp(1.8rem, 3.8vw, 3.5rem); }
 .document-link { display: inline-block; color: var(--accent); margin-top: 10px; font-size: .9rem; text-decoration: underline; text-underline-offset: 3px; }
 .updated-date { color: var(--muted); font-size: .85rem; margin: 32px 0 9px; }
 .legal-note { padding: 14px 18px; color: #d6d0e7; background: #282436; border-left: 2px solid var(--accent); border-radius: 2px; font-size: .86rem; line-height: 1.65; }
+.changelog-list { max-width: 860px; }
+.release { border-top: 1px solid var(--line); padding-block: 31px 39px; scroll-margin-top: 20px; }
+.release-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 13px; margin-bottom: 2px; }
+.release-head h2 { font-size: clamp(1.55rem, 2.2vw, 2.05rem); letter-spacing: -.035em; margin: 0; font-weight: 660; }
+.release-badge { align-self: center; padding: 3px 8px; border-radius: 999px; background: #2b2450; border: 1px solid #5b4aa5; color: #d9d0ff; font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.release-date { margin-left: auto; color: var(--muted); font-size: .82rem; font-variant-numeric: tabular-nums; }
+.release-section { margin-top: 20px; }
+.release-section h3 { margin: 0 0 10px; font-size: .76rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--accent); }
+.release-fixed h3 { color: #93d5a8; }
+.release-section ul { margin: 0; padding-left: 1.25em; }
+.release-section li { color: #c8d0d5; font-size: .96rem; line-height: 1.75; margin: 0 0 9px; padding-left: .15em; overflow-wrap: anywhere; }
+.release-section li:last-child { margin-bottom: 0; }
+.release-section li::marker { color: #6d7883; }
+.release-section strong { color: var(--text); font-weight: 650; }
+@media (max-width: 760px) { .release-date { margin-left: 0; } }
 .shortcut-group { margin-top: 29px; }
 .shortcut-group h3 { font-size: 1.1rem; margin: 0 0 13px; }
 .shortcut-head, .shortcut-row { display: grid; grid-template-columns: minmax(0, 245px) minmax(0, 1fr); column-gap: 15px; }
