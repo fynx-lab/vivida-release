@@ -1,12 +1,31 @@
 {
   "title": "Nouveautés",
-  "description": "Nouvelles fonctionnalités et corrections de chaque version de Vivida, de 0.0.1 à 0.0.8.",
+  "description": "Nouvelles fonctionnalités et corrections de chaque version de Vivida, de 0.0.1 à 0.0.9.",
   "eyebrow": "Vivida / Nouveautés",
   "intro": "Toutes les versions publiées de Vivida, avec les ajouts et les corrections.",
   "latest": "Dernière version",
   "added": "Nouveautés",
   "fixed": "Corrections",
   "versions": [
+    {
+      "version": "0.0.9",
+      "date": "2026-12-31",
+      "added": [
+        "**Diaporama plein écran :** F5 dans la grille ou l'aperçu, ou le bouton de lecture. Chaque image reste 3 secondes, puis le diaporama avance et reprend au début. Espace met en pause, Gauche et Droite avancent à la main et relancent le compte, Échap ou F5 quitte. L'indicateur de zoom et la minicarte restent cachés pendant la lecture.",
+        "**Zoom plus net :** le visionneur charge des tuiles de détail pour le niveau actuel, donc une très grande image devient nette dès que l'on dépasse la vignette, avec un court indicateur de chargement. L'éditeur fait de même pour la zone visible, y compris les JPEG, PNG, WebP, HEIF et PSD ordinaires ainsi que les très grands TIFF. Au-delà de 100 %, il affiche des blocs de pixels nets (Affichage → Zoom pixellisé, activé par défaut).",
+        "**Barre d'annotation au-dessus de l'image :** rectangle, ellipse, flèche, surlignage, pinceau, numéro, texte et mosaïque forment une rangée et ne couvrent plus l'image. On peut zoomer et se déplacer pendant l'annotation. Plusieurs traits restent fluides, et annuler ou rétablir restaure tout de suite l'aperçu précédent.",
+        "**Trier le dossier ouvert par date de prise de vue :** les plus récentes d'abord. D'abord la date EXIF de prise de vue, puis la date de numérisation, puis la date EXIF. Sans date lisible, l'heure de modification locale est utilisée. Pas de filtre par année ou par mois.",
+        "**Menu Explorateur séparé :** Paramètres → Associations de fichiers a deux cases, Parcourir et Modifier. Parcourir ajoute « Ouvrir avec Vivida » pour les fichiers et les dossiers. Modifier ajoute « Modifier avec Vivida » seulement pour les fichiers, et n'est pas disponible si l'éditeur n'est pas à côté du visionneur. Désactiver l'un laisse l'autre en place.",
+        "**Page À propos plus complète :** version, copyright (© 2026 Fynx Lab), liens vers le site, les publications et les retours, et les licences des composants fournis. Cette version n'a pas de contrat de licence utilisateur distinct. La recherche de mise à jour reste sur la même page.",
+        "**Fenêtre de l'éditeur :** la même icône que le visionneur. Comparer, comparaison fractionnée, annuler et rétablir sont passés dans une barre sous l'image."
+      ],
+      "fixed": [
+        "En dézoomant, l'éditeur garde le dernier détail net mis à l'échelle jusqu'à l'arrivée du nouveau, au lieu de revenir un instant à la vignette floue.",
+        "Un panorama peu haut ne reste plus flou vers 10 % seulement parce que l'image est letterboxée dans la fenêtre.",
+        "Les annotations ne rechargent plus tout le fichier à chaque trait, et annuler les traits récents ne fige plus la fenêtre sur un rechargement complet.",
+        "La boîte de paramètres garde la même largeur quand on change d'onglet."
+      ]
+    },
     {
       "version": "0.0.8",
       "date": "2026-12-29",

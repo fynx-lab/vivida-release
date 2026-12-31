@@ -1,12 +1,31 @@
 {
   "title": "Änderungsprotokoll",
-  "description": "Neue Funktionen und Fehlerbehebungen jeder Vivida-Version von 0.0.1 bis 0.0.8.",
+  "description": "Neue Funktionen und Fehlerbehebungen jeder Vivida-Version von 0.0.1 bis 0.0.9.",
   "eyebrow": "Vivida / Änderungsprotokoll",
   "intro": "Alle veröffentlichten Vivida-Versionen mit neuen Funktionen und behobenen Problemen.",
   "latest": "Neueste Version",
   "added": "Neue Funktionen",
   "fixed": "Fehlerbehebungen",
   "versions": [
+    {
+      "version": "0.0.9",
+      "date": "2026-12-31",
+      "added": [
+        "**Vollbild-Diashow:** F5 im Raster oder in der Vorschau, oder die Wiedergabetaste. Jedes Bild bleibt 3 Sekunden, danach geht es weiter und am Ende von vorn los. Die Leertaste pausiert, Links und Rechts schalten von Hand und starten den Zähler neu, Esc oder F5 beendet. Zoom-Anzeige und Minimap bleiben während der Wiedergabe verborgen.",
+        "**Schärferes Zoomen:** der Betrachter lädt Detailkacheln für die aktuelle Stufe, sodass ein sehr großes Bild direkt nach dem Vorschaubild scharf wird, mit einem kurzen Ladehinweis. Der Editor macht dasselbe für den sichtbaren Bereich, auch bei gewöhnlichen JPEG-, PNG-, WebP-, HEIF- und PSD-Dateien sowie großen TIFFs. Über 100 % zeigt er klare Pixelblöcke (Ansicht → Pixelvergrößerung, standardmäßig an).",
+        "**Anmerkungsleiste über dem Bild:** Rechteck, Ellipse, Pfeil, Hervorhebung, Pinsel, Nummer, Text und Mosaik stehen in einer eigenen Zeile und verdecken das Bild nicht. Beim Markieren kann man zoomen und verschieben. Mehrere Striche bleiben flüssig, Rückgängig und Wiederholen stellen die vorige Vorschau sofort wieder her.",
+        "**Aktuellen Ordner nach Aufnahmezeit sortieren:** neueste zuerst. Zuerst die EXIF-Aufnahmezeit, dann die Digitalisierungszeit, dann das EXIF-Datum. Ohne lesbare Zeit gilt die lokale Änderungszeit. Es gibt keinen Filter nach Jahr oder Monat.",
+        "**Getrennte Explorer-Einträge:** unter Einstellungen → Dateizuordnungen gibt es zwei Kontrollkästchen, Ansehen und Bearbeiten. Ansehen fügt „Mit Vivida öffnen“ für Dateien und Ordner hinzu. Bearbeiten fügt „Mit Vivida bearbeiten“ nur für Dateien hinzu und ist nicht wählbar, wenn der Editor nicht neben dem Betrachter liegt. Das Ausschalten des einen lässt das andere bestehen.",
+        "**Ausführlichere Info-Seite:** Version, Urheberrecht (© 2026 Fynx Lab), Links zur Website, zu den Veröffentlichungen und zur Rückmeldung sowie die Lizenzen der mitgelieferten Komponenten. Dieser Build hat keine eigene Endbenutzerlizenz. Die Update-Prüfung bleibt auf derselben Seite.",
+        "**Editorfenster:** dasselbe Symbol wie der Betrachter. Vergleich, geteilter Vergleich, Rückgängig und Wiederholen liegen in einer Leiste unter dem Bild."
+      ],
+      "fixed": [
+        "Beim Herauszoomen bleibt der letzte scharfe Ausschnitt skaliert, bis der neue bereit ist, statt kurz das unscharfe Vorschaubild zu zeigen.",
+        "Ein kurzes Panorama bleibt bei etwa 10 % nicht mehr unscharf, nur weil das Bild im Fenster Letterbox-Balken hat.",
+        "Markierungen laden die Datei nicht mehr bei jedem Strich neu, und Rückgängig der letzten Striche friert das Fenster nicht mehr durch ein vollständiges Neuladen ein.",
+        "Der Einstellungsdialog behält beim Wechsel der Registerkarten dieselbe Breite."
+      ]
+    },
     {
       "version": "0.0.8",
       "date": "2026-12-29",

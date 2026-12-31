@@ -1,12 +1,31 @@
 {
   "title": "Changelog",
-  "description": "New features and bug fixes in every Vivida release, from 0.0.1 to 0.0.8.",
+  "description": "New features and bug fixes in every Vivida release, from 0.0.1 to 0.0.9.",
   "eyebrow": "Vivida / Changelog",
   "intro": "Every published version of Vivida, with what was added and what was fixed.",
   "latest": "Latest",
   "added": "New features",
   "fixed": "Fixes",
   "versions": [
+    {
+      "version": "0.0.9",
+      "date": "2026-12-31",
+      "added": [
+        "**Fullscreen slideshow:** press F5 in the grid or preview, or click play. Each picture stays for 3 seconds, then the show advances and wraps. Space pauses, Left and Right step manually and restart the timer, and Esc or F5 exits. The zoom pill and minimap stay hidden during playback.",
+        "**Sharper zoom:** the viewer loads detail tiles for the current zoom, so a huge image becomes sharp as soon as you pass the thumbnail, with a short loading indicator. The editor does the same for the visible area of JPEG, PNG, WebP, HEIF, PSD and huge TIFF files. Above 100% it shows crisp pixel blocks (View → Pixelated zoom, on by default).",
+        "**Annotation bar above the picture:** rectangle, ellipse, arrow, highlight, brush, number, text and mosaic sit in their own row and no longer cover the image. You can zoom and pan while annotating. Several strokes stay responsive, and undo or redo restores the previous preview immediately.",
+        "**Sort the open folder by capture time:** newest first, using the EXIF capture time, then the digitized time, then the EXIF date. A file with no readable time uses its local modification time. There is no year or month filter.",
+        "**Separate Explorer Browse and Edit:** Settings → File associations has two checkboxes. Browse adds Open with Vivida for files and folders. Edit adds Edit with Vivida for files only, and is unavailable when the editor is not beside the viewer. Turning one off leaves the other.",
+        "**Fuller About page:** version, copyright © 2026 Fynx Lab, links to the website, releases and feedback, and the licenses of bundled components. This build has no separate end-user license. The update check stays on the same page.",
+        "**Editor window:** the same icon as the viewer. Compare, split compare, undo and redo moved to a bar under the picture."
+      ],
+      "fixed": [
+        "Zooming out keeps the previous sharp patch scaled until the new one is ready, instead of flashing the blurry thumbnail.",
+        "A short panorama no longer stays blurry around 10% zoom just because the picture is letterboxed in the window.",
+        "Markup no longer reloads the whole file on every stroke, and undo of recent strokes no longer freezes the window on a full reload.",
+        "The settings dialog keeps the same width when switching tabs."
+      ]
+    },
     {
       "version": "0.0.8",
       "date": "2026-12-29",

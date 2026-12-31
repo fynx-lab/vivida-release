@@ -1,15 +1,23 @@
-## Vivida 0.0.8
+## Vivida 0.0.9
 
-Download **vivida-0.0.8-windows-x64-setup.exe** to install or upgrade the Windows x64 app. Existing preferences are retained.
+Download **vivida-0.0.9-windows-x64-setup.exe** to install or upgrade the Windows x64 app. Existing preferences are retained.
 
 ### What's new
 
-- **A complete non-destructive editor.** The separate editor now supports cropping, resizing, rotating and flipping, arbitrary-angle straightening, perspective correction, brightness/contrast/saturation/temperature adjustment, metadata stripping, output quality settings and a size estimate. Every edit is a step in an operation chain: undo, redo, jump through the history panel, compare with the original, or split-compare side by side. Saving, exporting and copying always rebuild the result from the original at full resolution.
-- **Annotations and privacy redaction.** Draw rectangles, ellipses, arrows, highlights, freehand brush strokes and numbered badges, or click the picture and type text directly on it (Enter confirms, Esc cancels; the Chinese input method candidate window follows the caret). Shapes preview live while dragging, colors come from a full color picker, and thin/standard/thick widths use dot buttons. Mosaic, blur and solid-color redaction rectangles cover sensitive areas.
-- **More ways to finish and reuse edits.** Export single-page PDF, copy the edited image to the clipboard as full resolution, save JPEG rotations, flips and aligned crops losslessly, duplicate a tab as a variant, restore the previous editing session, and apply a reusable recipe (orientation, straighten, light/color, long-edge resize) to many images at once without overwriting originals by default.
-- **Much faster huge-image loading.** Large uncompressed CMYK TIFFs are now sampled directly from the needed rows and columns instead of decoding the entire file: a 138174 × 4205, 2.3 GB painting loads its thumbnail and preview in about 30 ms instead of about 28 seconds. The viewer reads the real pixel size from the TIFF header even when Windows WIC cannot open the file, so zooming to 100% loads sharp detail tiles.
-- **Minimap for huge images.** Images wider or taller than 8192 pixels (or over 32 megapixels) show an overview map in the bottom-left corner of the viewer. Click or drag it to move the view; clicking while fitted to the window switches to 100% at that position.
-- **Viewer and desktop polish.** Opening a picture from Explorer or the command line now loads its folder so Back shows the other pictures. Image-grid and viewer context menus have complete, aligned icons. Drag files or folders onto the viewer to open them. The editor follows the viewer's dark/light theme live. Optional Explorer "Open with Vivida" / "Edit with Vivida" verbs and a taskbar jump list (where supported by Windows) are available in Settings.
+- **Fullscreen slideshow.** Press `F5` in the grid or the preview, or click the play button, to start a fullscreen slideshow. Each picture stays for 3 seconds, then the show advances and wraps around. `Space` pauses or resumes. `Left` and `Right` step manually and restart the countdown. `Esc` or `F5` returns to the window. The zoom pill and minimap are hidden during playback.
+- **Sharper zoom on huge pictures.** The viewer loads detail tiles for the current zoom level, so a very large image becomes sharp as soon as you zoom past the thumbnail, with a short loading indicator while the tiles arrive. The editor does the same for the visible area, including ordinary JPEG, PNG, WebP, HEIF and PSD files as well as huge TIFFs. Above 100%, the editor shows crisp pixel blocks (`View → Pixelated zoom`, on by default).
+- **Annotation tools sit above the picture.** Rectangle, ellipse, arrow, highlight, brush, number, text and mosaic are an icon bar in their own row, not floating on top of the image. You can zoom and pan while annotating. Mosaic is the rightmost tool. Drawing several strokes stays responsive, and undo or redo of those strokes restores the previous preview immediately.
+- **Sort the current folder by capture time.** The grid can order pictures by EXIF capture time, newest first: Date Taken, then digitized time, then the EXIF date. A file with no readable capture time uses its local modification time in the same list. Reading happens in the background. There is no year or month filter; browsing is still one folder at a time.
+- **Separate Explorer menu choices.** Settings → File associations now has two checkboxes, Browse and Edit. Browse adds “Open with Vivida” for files and folders. Edit adds “Edit with Vivida” for files only, and is unavailable when the editor is not installed beside the viewer. Turning one off leaves the other in place.
+- **A fuller About page.** About shows the version, copyright (© 2026 Fynx Lab), links to the website, releases and feedback, and the licenses of bundled components. This build has no separate end-user license. The update check stays on the same page.
+- **Editor window polish.** The editor uses the same icon as the viewer. Compare, split compare, undo and redo moved from the tool rail to a bar under the picture.
+
+### Fixes
+
+- Zooming out in the editor keeps the previous sharp patch scaled in place until the new one is ready, instead of flashing the blurry thumbnail.
+- A short panorama no longer stays blurry around 10% zoom just because the picture is letterboxed inside the window.
+- Markup no longer reloads the whole file on every stroke, and undo of recent strokes no longer freezes the window on a full reload.
+- The settings dialog keeps the same size when you switch tabs.
 
 The installer is not code-signed, so Windows SmartScreen may show a warning. File associations are not changed automatically. Map tile requests reveal the visible map area to the tile service; photos remain on your device.
 

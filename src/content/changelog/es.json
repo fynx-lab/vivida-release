@@ -1,12 +1,31 @@
 {
   "title": "Novedades",
-  "description": "Funciones nuevas y correcciones de cada versión de Vivida, de 0.0.1 a 0.0.8.",
+  "description": "Funciones nuevas y correcciones de cada versión de Vivida, de 0.0.1 a 0.0.9.",
   "eyebrow": "Vivida / Novedades",
   "intro": "Todas las versiones publicadas de Vivida, con lo añadido y lo corregido.",
   "latest": "Última versión",
   "added": "Funciones nuevas",
   "fixed": "Correcciones",
   "versions": [
+    {
+      "version": "0.0.9",
+      "date": "2026-12-31",
+      "added": [
+        "**Presentación a pantalla completa:** F5 en la cuadrícula o la vista previa, o el botón de reproducción. Cada foto permanece 3 segundos, luego avanza y vuelve al principio. Espacio pausa, Izquierda y Derecha avanzan a mano y reinician la cuenta, Esc o F5 sale. La indicación de zoom y el minimapa se ocultan durante la reproducción.",
+        "**Zoom más nítido:** el visor carga teselas de detalle para el nivel actual, así que una imagen enorme se ve nítida en cuanto se supera la miniatura, con un aviso breve de carga. El editor hace lo mismo con el área visible, también en JPEG, PNG, WebP, HEIF y PSD normales y en TIFF enormes. Por encima del 100 % muestra bloques de píxeles nítidos (Ver → Zoom pixelado, activado de forma predeterminada).",
+        "**Barra de anotación encima de la imagen:** rectángulo, elipse, flecha, resaltado, pincel, número, texto y mosaico van en su propia fila y ya no tapan la foto. Se puede ampliar y desplazar mientras se anota. Varios trazos siguen respondiendo, y deshacer o rehacer restaura al momento la vista previa anterior.",
+        "**Ordenar la carpeta abierta por fecha de captura:** las más recientes primero. Primero la fecha EXIF de captura, luego la de digitalización y después la fecha EXIF. Si no hay una fecha legible, se usa la hora local de modificación. No hay filtro por año o mes.",
+        "**Menú del Explorador separado:** Configuración → Asociaciones de archivos tiene dos casillas, Examinar y Editar. Examinar añade «Abrir con Vivida» para archivos y carpetas. Editar añade «Editar con Vivida» solo para archivos, y no está disponible si el editor no está junto al visor. Desactivar una deja la otra.",
+        "**Página Acerca de más completa:** versión, copyright (© 2026 Fynx Lab), enlaces al sitio, a las publicaciones y a los comentarios, y las licencias de los componentes incluidos. Esta compilación no tiene un contrato de licencia de usuario aparte. La búsqueda de actualizaciones sigue en la misma página.",
+        "**Ventana del editor:** el mismo icono que el visor. Comparar, comparación dividida, deshacer y rehacer pasaron a una barra bajo la imagen."
+      ],
+      "fixed": [
+        "Al alejar, el editor mantiene el detalle nítido anterior a escala hasta que llega el nuevo, en lugar de mostrar un instante la miniatura borrosa.",
+        "Un panorama bajo ya no se queda borroso cerca del 10 % solo porque la imagen queda con bandas dentro de la ventana.",
+        "Las anotaciones ya no recargan todo el archivo en cada trazo, y deshacer los trazos recientes ya no congela la ventana con una recarga completa.",
+        "El diálogo de ajustes conserva el mismo ancho al cambiar de pestaña."
+      ]
+    },
     {
       "version": "0.0.8",
       "date": "2026-12-29",
