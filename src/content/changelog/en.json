@@ -1,12 +1,21 @@
 {
   "title": "Changelog",
-  "description": "New features and bug fixes in every Vivida release, from 0.0.1 to 0.0.9.",
+  "description": "New features and bug fixes in every Vivida release, from 0.0.1 to 0.0.10.",
   "eyebrow": "Vivida / Changelog",
   "intro": "Every published version of Vivida, with what was added and what was fixed.",
   "latest": "Latest",
   "added": "New features",
   "fixed": "Fixes",
   "versions": [
+    {
+      "version": "0.0.10",
+      "date": "2027-01-02",
+      "added": [],
+      "fixed": [
+        "**An offline favorite no longer freezes the window.** Opening a remembered network folder that Windows already reports as disconnected shows that the disk is offline immediately. If the drive still looks connected but does not answer, the window stays usable and the status changes after a few seconds. Starting Vivida when the last folder was that disk no longer hangs.",
+        "**Sorting by capture time no longer leaves blank thumbnails.** Pictures that were still loading when the new order arrived now show their thumbnails instead of staying on the empty image icon."
+      ]
+    },
     {
       "version": "0.0.9",
       "date": "2026-12-31",

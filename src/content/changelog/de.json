@@ -1,12 +1,21 @@
 {
   "title": "Änderungsprotokoll",
-  "description": "Neue Funktionen und Fehlerbehebungen jeder Vivida-Version von 0.0.1 bis 0.0.9.",
+  "description": "Neue Funktionen und Fehlerbehebungen jeder Vivida-Version von 0.0.1 bis 0.0.10.",
   "eyebrow": "Vivida / Änderungsprotokoll",
   "intro": "Alle veröffentlichten Vivida-Versionen mit neuen Funktionen und behobenen Problemen.",
   "latest": "Neueste Version",
   "added": "Neue Funktionen",
   "fixed": "Fehlerbehebungen",
   "versions": [
+    {
+      "version": "0.0.10",
+      "date": "2027-01-02",
+      "added": [],
+      "fixed": [
+        "**Ein bereits getrenntes Netzlaufwerk aus den Favoriten friert das Fenster nicht mehr ein.** Vivida meldet sofort, dass das Laufwerk offline ist. Wirkt es verbunden, antwortet aber nicht, bleibt das Fenster bedienbar und der Status wechselt nach wenigen Sekunden. War das zuletzt geöffnete Verzeichnis dieses Laufwerk, hängt auch der Start nicht mehr.",
+        "**Sortieren nach Aufnahmedatum lässt keine leeren Vorschaubilder zurück.** Bilder, die beim Umsortieren noch geladen wurden, zeigen danach ihre Vorschau statt eines leeren Symbols."
+      ]
+    },
     {
       "version": "0.0.9",
       "date": "2026-12-31",

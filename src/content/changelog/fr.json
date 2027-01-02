@@ -1,12 +1,21 @@
 {
   "title": "Nouveautés",
-  "description": "Nouvelles fonctionnalités et corrections de chaque version de Vivida, de 0.0.1 à 0.0.9.",
+  "description": "Nouvelles fonctionnalités et corrections de chaque version de Vivida, de 0.0.1 à 0.0.10.",
   "eyebrow": "Vivida / Nouveautés",
   "intro": "Toutes les versions publiées de Vivida, avec les ajouts et les corrections.",
   "latest": "Dernière version",
   "added": "Nouveautés",
   "fixed": "Corrections",
   "versions": [
+    {
+      "version": "0.0.10",
+      "date": "2027-01-02",
+      "added": [],
+      "fixed": [
+        "**Un dossier réseau favori déjà déconnecté ne bloque plus la fenêtre.** Vivida indique tout de suite que le disque est hors ligne. S'il semble connecté mais ne répond pas, la fenêtre reste utilisable et l'état change après quelques secondes. Si le dernier dossier ouvert était ce disque, le démarrage ne se bloque plus.",
+        "**Trier par date de prise de vue ne laisse plus de vignettes vides.** Les images encore en cours de chargement au moment du nouvel ordre affichent leur vignette au lieu de rester sur l'icône vide."
+      ]
+    },
     {
       "version": "0.0.9",
       "date": "2026-12-31",

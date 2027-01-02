@@ -24,10 +24,10 @@ jobs:
           node-version: '24.18.0'
           package-manager: npm
         env:
-          # 0.0.9 GitHub Release asset size and SHA-256; the on-demand mirror uses the same file.
-          VIVIDA_MIRROR_URL: https://download.fynxlab.com/fynx-lab/vivida-release/v0.0.9/vivida-0.0.9-windows-x64-setup.exe
-          VIVIDA_INSTALLER_SHA256: 08a8febf3730070146b650b5886604d83fa94534aa3a71e6a3703a883764d928
-          VIVIDA_INSTALLER_SIZE: '16218073'
+          # 0.0.10 GitHub Release asset size and SHA-256; the on-demand mirror uses the same file.
+          VIVIDA_MIRROR_URL: https://download.fynxlab.com/fynx-lab/vivida-release/v0.0.10/vivida-0.0.10-windows-x64-setup.exe
+          VIVIDA_INSTALLER_SHA256: af22be637b1d9daa9ce173090da750b547a4fa08945453c8340ac6147b5f282c
+          VIVIDA_INSTALLER_SIZE: '16223828'
 
   deploy:
     needs: build

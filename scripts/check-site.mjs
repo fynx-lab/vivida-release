@@ -4,8 +4,8 @@ const root = new URL('../dist/', import.meta.url);
 const locales = ['en', 'zh-CN', 'zh-TW', 'ja', 'ko', 'fr', 'de', 'es'];
 const pages = ['home', 'guide', 'privacy', 'changelog'];
 const origin = 'https://vivida.fynxlab.com/';
-const release = 'https://github.com/fynx-lab/vivida-release/releases/download/v0.0.9/vivida-0.0.9-windows-x64-setup.exe';
-const gitee = 'https://gitee.com/z4none/vivida-release/releases/download/v0.0.9/vivida-0.0.9-windows-x64-setup.exe';
+const release = 'https://github.com/fynx-lab/vivida-release/releases/download/v0.0.10/vivida-0.0.10-windows-x64-setup.exe';
+const gitee = 'https://gitee.com/z4none/vivida-release/releases/download/v0.0.10/vivida-0.0.10-windows-x64-setup.exe';
 const route = (locale, page) => `${locale === 'en' ? '' : `${locale}/`}${page === 'home' ? '' : `${page}/`}`;
 const expected = (locale, page) => origin + route(locale, page);
 const local = (locale, page) => '/' + route(locale, page);
@@ -23,7 +23,7 @@ for (const locale of locales) {
   for (const entry of content.versions) {
     assert(/^\d+\.\d+\.\d+$/.test(entry.version), `changelog ${locale}: version format`);
     assert(/^\d{4}-\d{2}-\d{2}$/.test(entry.date), `changelog ${locale}: date ${entry.version}`);
-    assert(Array.isArray(entry.added) && entry.added.length > 0 && entry.added.every((x) => typeof x === 'string' && x.trim()), `changelog ${locale}: added ${entry.version}`);
+    assert(Array.isArray(entry.added) && entry.added.every((x) => typeof x === 'string' && x.trim()), `changelog ${locale}: added ${entry.version}`);
     assert(Array.isArray(entry.fixed) && entry.fixed.every((x) => typeof x === 'string' && x.trim()), `changelog ${locale}: fixed ${entry.version}`);
   }
   changelogOrders.add(content.versions.map((entry) => entry.version).join(','));
@@ -150,7 +150,7 @@ assert(manifest.download_url === release, 'update manifest: same installer as ho
 assert(manifest.download_url.includes(`/releases/download/${manifest.tag_name}/`), 'update manifest: download tag must match version');
 const mirror = process.env.VIVIDA_MIRROR_URL ?? '';
 if (mirror) {
-  assert(mirror === 'https://download.fynxlab.com/fynx-lab/vivida-release/v0.0.9/vivida-0.0.9-windows-x64-setup.exe', 'update manifest: four-segment release mirror');
+  assert(mirror === 'https://download.fynxlab.com/fynx-lab/vivida-release/v0.0.10/vivida-0.0.10-windows-x64-setup.exe', 'update manifest: four-segment release mirror');
   assert(manifest.github_download_url === release, 'update manifest: GitHub source');
   assert(manifest.mirror_download_url === mirror, 'update manifest: mirror source');
   assert(manifest.sha256 === process.env.VIVIDA_INSTALLER_SHA256, 'update manifest: installer hash');

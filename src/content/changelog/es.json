@@ -1,12 +1,21 @@
 {
   "title": "Novedades",
-  "description": "Funciones nuevas y correcciones de cada versión de Vivida, de 0.0.1 a 0.0.9.",
+  "description": "Funciones nuevas y correcciones de cada versión de Vivida, de 0.0.1 a 0.0.10.",
   "eyebrow": "Vivida / Novedades",
   "intro": "Todas las versiones publicadas de Vivida, con lo añadido y lo corregido.",
   "latest": "Última versión",
   "added": "Funciones nuevas",
   "fixed": "Correcciones",
   "versions": [
+    {
+      "version": "0.0.10",
+      "date": "2027-01-02",
+      "added": [],
+      "fixed": [
+        "**Una carpeta de red favorita ya desconectada ya no congela la ventana.** Vivida indica de inmediato que el disco está sin conexión. Si parece conectado pero no responde, la ventana sigue usable y el estado cambia a los pocos segundos. Si la última carpeta era ese disco, el inicio tampoco se queda colgado.",
+        "**Ordenar por fecha de captura ya no deja miniaturas en blanco.** Las imágenes que aún se cargaban cuando llegó el nuevo orden muestran su miniatura en lugar de quedarse en el icono vacío."
+      ]
+    },
     {
       "version": "0.0.9",
       "date": "2026-12-31",
